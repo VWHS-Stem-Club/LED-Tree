@@ -2,6 +2,7 @@
 #include "bus.h"
 #include "ints.h"
 #include "rect.h"
+#include "line.h"
 #include "circle.h"
 
 /**

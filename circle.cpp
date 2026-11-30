@@ -10,5 +10,5 @@ Circle circle_create(u16 x, u16 y, u16 radius, f64 starting_angle, f64 ending_an
         .ending_angle = ending_angle,
         .thickness = thickness,
         .color = color
-    }
+    };
 }

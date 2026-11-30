@@ -1,8 +1,10 @@
+#include <Arduino.h>
 #include "tree.h"
 #include "config.h"
 #include "bus.h"
 #include "LED.h"
 #include <FastLED.h>
+#include <string.h>
 
 typedef struct
 {
@@ -30,7 +32,7 @@ void create_tree()
     //    FastLED.setMaxPowerInVoltsAndMilliamps(LED_max_volts, LED_max_amps);
 
     // busses 0, 1, and 3 are going to be unused for now, since we don't have the physical hardware hooked up yet.
-    change_count = 0;
+    tree.change_count = 0;
     memset(tree.changes, 0, sizeof(tree.changes));
     tree.busses[0] = create_bus(PIN_1);
     tree.busses[1] = create_bus(PIN_2);
@@ -88,7 +90,7 @@ void light_led(u8 x, u8 y, CHSV color)
     CRGB col = color;
     // light_bus_led(&tree.busses[x % 4], bus_relative_x, y, col);
     light_bus_led(&tree.busses[2], bus_relative_x, y, col);
-    tree.changes[change_count++] = (LED){bus_relative_x, y, col};
+    tree.changes[tree.change_count++] = (LED){bus_relative_x, y, col};
 }
 
 void light_row(u8 y, CHSV color)
@@ -207,22 +209,22 @@ void draw_circle_s(Circle circle)
             {
                 continue;
             }
-            f64 angle = atan2(dy, dx);
+            f64 angle = fl::atan2(dy, dx);
             if (angle < 0)
             {
                 angle += 2.0 * PI;
             }
 
-            if (starting_angle <= ending_angle)
+            if (circle.starting_angle <= circle.ending_angle)
             {
-                if (angle < starting_angle || angle > ending_angle)
+                if (angle < circle.starting_angle || angle > circle.ending_angle)
                 {
                     continue;
                 }
             }
             else
             {
-                if (angle < starting_angle && angle > ending_angle)
+                if (angle < circle.starting_angle && angle > circle.ending_angle)
                 {
                     continue;
                 }
@@ -300,14 +302,14 @@ void tree_clear()
         printf("Cannot clear uninitialized tree. Call 'create_tree()' first.");
     }
 
-    for(int i = 0; i < change_count; i++)
+    for(int i = 0; i < tree.change_count; i++)
     {
         u16 bus_relative_x = tree.changes[i].x;
         u16 y = tree.changes[i].y;
         CRGB col = tree.background_color;
         light_bus_led(&tree.busses[2], bus_relative_x, y, col);
     }
-    change_count = 0;
+    tree.change_count = 0;
 }
 
 void tree_show()
@@ -334,7 +336,7 @@ void set_background_color(CHSV color)
 CHSV get_background_color(){
     if(!initialized){
         printf("Cannot get background color of uninitialized tree. Call 'create_tree()' first.");
-        return CHSV(0,0,0)
+        return CHSV(0,0,0);
     }
     return tree.background_color;
 }

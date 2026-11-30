@@ -9,5 +9,5 @@ Rect rect_create(u16 x, u16 y, u16 width, u16 height, u8 thickness, CHSV color)
         .height = height,
         .thickness = thickness,
         .color = color
-    }
+    };
 }
