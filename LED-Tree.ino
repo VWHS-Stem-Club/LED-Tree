@@ -3,23 +3,10 @@
 #include "tree.h"
 #include "config.h"
 
-// CHSV(0,   255, 255);  // Red
-// CHSV(32,  255, 255);  // Orange
-// CHSV(64,  255, 255);  // Yellow
-// CHSV(96,  255, 255);  // Green
-// CHSV(160, 255, 255);  // Cyan-ish
-// CHSV(192, 255, 255);  // Blue
-// CHSV(224, 255, 255);  // Purple
-
 static u8 x = 0;
 static u8 y = 0;
 static u8 t = 0;
 static CHSV color = CHSV(0, 255, 255);
-
-// f32 lerp(f32 a, f32 b, f32 t)
-// {
-//     return a + (b - a) * t;
-// }
 
 void stripes()  
 {
@@ -45,31 +32,35 @@ void stripes()
 void spiral()
 {
     const u8 snake_length = 25;
+    const u8 tree_width = strips_per_bus * 2 * 4;
+    const u8 tree_height = LEDs_per_strip / 2;
+
+    static bool initialized = false;
+
+    // Clear the previous tail.
+    if (initialized)
+    {
+        u8 clearx = (x + snake_length - 2) % tree_width;
+        u8 cleary = (y + snake_length - 2) % tree_height;
+
+        light_led(clearx, cleary, CHSV(0, 0, 0));
+    }
+
+    // Draw the snake.
     for (u8 i = 0; i < snake_length; i++)
     {
-      u8 renderx = (x + i) % (strips_per_bus * 2);
-      u8 rendery = (y + i) % (LEDs_per_strip / 2);
+        u8 renderx = (x + i) % tree_width;
+        u8 rendery = (y + i) % tree_height;
 
-      if (i == 0)
-      {
-        u8 clearx = x - 1;
-        u8 cleary = y - 1;
-        if (x == 0)
-        {
-          clearx = strips_per_bus * 2 - 1;
-        }
-        if (y == 0)
-        {
-          cleary = LEDs_per_strip / 2 - 1;
-        }
-        light_led(clearx, cleary, CHSV(0, 0, 0));
-      }
-      light_led(renderx, rendery, color);
+        light_led(renderx, rendery, color);
     }
-    x++;
-    y++;
-    x %= (strips_per_bus * 2);
-    y %= (LEDs_per_strip / 2);
+
+    initialized = true;
+
+    // Advance the snake.
+    x = (x + 1) % tree_width;
+    y = (y + 1) % tree_height;
+
     tree_show();
     delay(30);
 }
@@ -82,10 +73,8 @@ void setup() {
 void loop() {
     t += 1;
     color = CHSV((u8)(lerp(0.0f, 255.0f, t)), 255, 255);
-    // put your main code here, to run repeatedly:
-// stripes();
+    // stripes();
     spiral();
-    // Bus* b = get_bus(2);
-    // light_bus(b, CRGB::Red);
-//    tree_show();
+    // light_tree(color);
+    tree_show();
 }

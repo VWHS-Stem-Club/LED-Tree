@@ -10,7 +10,8 @@ typedef struct
 {
     Bus busses[4];
     u16 change_count;
-    LED changes[strips_per_bus * LEDs_per_strip]; // assumes only one bus. needs to be changed when we un-hardcode busses
+    u64 changes_capacity;
+    LED* changes;
     CHSV background_color;
     u8 brightness;
 } Tree;
@@ -31,9 +32,11 @@ void create_tree()
     // ignore this for now because we don't know the numbers
     //    FastLED.setMaxPowerInVoltsAndMilliamps(LED_max_volts, LED_max_amps);
 
-    // busses 0, 1, and 3 are going to be unused for now, since we don't have the physical hardware hooked up yet.
     tree.change_count = 0;
-    memset(tree.changes, 0, sizeof(tree.changes));
+    tree.changes_capacity = 128;
+    tree.changes = (LED*)(malloc(sizeof(*tree.changes) * tree.changes_capacity));
+    memset(tree.changes, 0, sizeof(*tree.changes) * tree.changes_capacity);
+
     tree.busses[0] = create_bus(PIN_1);
     tree.busses[1] = create_bus(PIN_2);
     tree.busses[2] = create_bus(PIN_3);
@@ -55,6 +58,7 @@ void destroy_tree()
     {
         destroy_bus(&tree.busses[i]);
     }
+    free(tree.changes);
     tree = (Tree){0};
 }
 
@@ -81,6 +85,11 @@ u8 tree_get_brightness()
 
 void light_led(u8 x, u8 y, CHSV color)
 {
+    light_led_internal(x, y, color, true);
+}
+
+void light_led_internal(u8 x, u8 y, CHSV color, b8 track)
+{
     if (!initialized)
     {
         printf("Cannot light LEDs on an uninitialized tree. Call 'create_tree()' first.");
@@ -88,9 +97,23 @@ void light_led(u8 x, u8 y, CHSV color)
     }
     u8 bus_relative_x = x % (strips_per_bus * 2);
     CRGB col = color;
-    // light_bus_led(&tree.busses[x % 4], bus_relative_x, y, col);
-    light_bus_led(&tree.busses[2], bus_relative_x, y, col);
-    tree.changes[tree.change_count++] = (LED){bus_relative_x, y, col};
+    light_bus_led(&tree.busses[x / (strips_per_bus * 2)], bus_relative_x, y, col);
+    if (track)
+    {
+        if (tree.changes_capacity == tree.change_count)
+        {
+            u64 new_capacity = tree.changes_capacity * 2;
+            LED* new_changes = (LED*)(realloc(tree.changes, new_capacity * sizeof(*tree.changes)));
+            if (!new_changes)
+            {
+                printf("Failed to grow tree changes array.");
+                return;
+            }
+            tree.changes = new_changes;
+            tree.changes_capacity = new_capacity;
+        }
+        tree.changes[tree.change_count++] = (LED){x, y, col};
+    }
 }
 
 void light_row(u8 y, CHSV color)
@@ -304,10 +327,10 @@ void tree_clear()
 
     for(int i = 0; i < tree.change_count; i++)
     {
-        u16 bus_relative_x = tree.changes[i].x;
+        u16 bus_relative_x = tree.changes[i].x % (strips_per_bus * 2);
         u16 y = tree.changes[i].y;
         CRGB col = tree.background_color;
-        light_bus_led(&tree.busses[2], bus_relative_x, y, col);
+        light_bus_led_internal(&tree.busses[x / (strips_per_bus * 2)], bus_relative_x, y, col, false);
     }
     tree.change_count = 0;
 }
