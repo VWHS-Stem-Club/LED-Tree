@@ -68,6 +68,20 @@ void destroy_bus(Bus* b)
     *b = (Bus){0};
 }
 
+/*
+Shows the indices of a bus (assuming strips per bus = 3)
+             TOP (y = 74)
+  x=0       x=1       x=2       x=3       x=4       x=5
+  ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐
+  │   74    │   75    │   224   │   225   │   374   │   375   │
+  │   73    │   76    │   223   │   226   │   373   │   376   │
+  │   72    │   77    │   222   │   227   │   372   │   377   │
+  │   ..    │   ..    │   ..    │   ..    │   ..    │   ..    │
+  │   1     │   148   │   151   │   298   │   301   │   448   │
+  │   0     │   149   │   150   │   299   │   300   │   449   │
+  └─────────┴─────────┴─────────┴─────────┴─────────┴─────────┘
+             BOTTOM (y = 0)
+*/
 void light_bus_led(Bus* b, u16 x, u16 y, CRGB color)
 {
     if (!is_bus(b))
@@ -88,7 +102,7 @@ void light_bus_led(Bus* b, u16 x, u16 y, CRGB color)
 
     if (x % 2 == 1)
     {
-       y = tree_height - 1 - y ;
+       y = tree_height - 1 - y;
     }
     u16 index = (x * tree_height) + y;
     b->leds[index] = color;
