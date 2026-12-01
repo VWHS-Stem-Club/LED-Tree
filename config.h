@@ -11,4 +11,5 @@
 
 #define num_busses (3)
 #define bus_width (strips_per_bus * 2)
+#define tree_width (bus_width * num_busses)
 #define tree_height (LEDs_per_strip / 2)

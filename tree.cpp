@@ -107,8 +107,8 @@ void light_led(u8 x, u8 y, CHSV color)
         printf("Cannot light LEDs on an uninitialized tree. Call 'create_tree()' first.");
         return;
     }
-    u8 bus_relative_x = x % (strips_per_bus * 2);
-    u8 index = x / (strips_per_bus * 2);
+    u8 bus_relative_x = x % bus_width;
+    u8 index = x / bus_width;
     if (index > 1)
     {
         return;
@@ -138,13 +138,13 @@ void light_row(u8 y, CHSV color)
         printf("Cannot light LEDs for a row on an uninitialized tree. Call 'create_tree()' first.");
         return;
     }
-    if (y >= LEDs_per_strip / 2)
+    if (y >= tree_height)
     {
-        printf("Invalid y for light_row. y must be < %d", (u16)(LEDs_per_strip / 2));
+        printf("Invalid y for light_row. y must be < %d", tree_height);
         return;
     }
 
-    for (u8 x = 0; x < strips_per_bus * 2 * 4; x++)
+    for (u8 x = 0; x < tree_width; x++)
     {
         light_led(x, y, color);
     }
@@ -158,13 +158,13 @@ void light_column(u8 x, CHSV color)
         printf("Cannot light LEDs for a column on an uninitialized tree. Call 'create_tree()' first.");
         return;
     }
-    if (x >= strips_per_bus * 2 * 4)
+    if (x >= tree_width)
     {
-        printf("Invalid x for light_column. x must be < %d", (u16)(strips_per_bus * 2 * 4));
+        printf("Invalid x for light_column. x must be < %d", tree_width);
         return;
     }
 
-    for (u8 y = 0; y < LEDs_per_strip / 2; y++)
+    for (u8 y = 0; y < tree_height; y++)
     {
         light_led(x, y, color);
     }
@@ -207,7 +207,7 @@ void draw_rectangle_s(Rect rect)
 
             i32 y = (i32)(rect.y + dy);
             i32 x = (i32)(rect.x + dx);
-            if (y >= 0 && y < (LEDs_per_strip / 2))
+            if (y >= 0 && y < tree_height)
             {
                 x = (x % num_strips + num_strips) % num_strips;
                 light_led(rect.x + dx, rect.y + dy, rect.color);
@@ -243,7 +243,7 @@ void draw_circle_s(Circle circle)
                 continue;
             }
             i32 y = circle.y + dy;
-            if (y < 0 || y >= (LEDs_per_strip / 2))
+            if (y < 0 || y >= tree_height)
             {
                 continue;
             }
@@ -294,7 +294,7 @@ void draw_line_s(Line line)
     i32 y = line.y1;
     while (true)
     {
-        if (y >= 0 && y < (LEDs_per_strip / 2))
+        if (y >= 0 && y < tree_height)
         {
             i32 renderx = (x % num_strips + num_strips) % num_strips;
             light_led(renderx, y, line.color);
@@ -345,9 +345,9 @@ void tree_clear()
 
     for(u8 i = 0; i < tree.change_count; i++)
     {
-        u16 bus_relative_x = tree.changes[i].x % (strips_per_bus * 2);
+        u16 bus_relative_x = tree.changes[i].x % bus_width;
         u16 y = tree.changes[i].y;
-        u8 index = tree.changes[i].x / (strips_per_bus * 2);
+        u8 index = tree.changes[i].x / bus_width;
         if (index > 1)
         {
             continue;
