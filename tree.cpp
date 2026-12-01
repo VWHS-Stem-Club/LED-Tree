@@ -371,9 +371,9 @@ void light_tree(CHSV color)
         return;
     }
 
-    for (u8 i = 0; i < num_busses; i++)
+    for (u8 y = 0; y < tree_height; y++)
     {
-        light_bus(&tree.busses[i], color);
+        light_row(y, color);
     }
 }
 
