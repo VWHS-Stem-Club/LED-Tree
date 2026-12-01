@@ -403,11 +403,7 @@ void tree_show()
         printf("Cannot show uninitialized tree. Call 'create_tree()' first.");
         return;
     }
-    if (tree.lit_led_count == 0)
-    {
-        return;
-    }
-
+    
     FastLED.show();
 }
 
