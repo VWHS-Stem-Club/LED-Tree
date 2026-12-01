@@ -132,20 +132,6 @@ void light_led(u8 x, u8 y, CHSV color)
         return;
     }
 
-    // Grow array (if we have too many changes, just refuse to light more LEDs)
-    if (tree.lit_led_capacity == tree.lit_led_count)
-    {
-        u64 new_capacity = tree.lit_led_capacity * 2;
-        LED* new_lit_leds = (LED*)(realloc(tree.lit_leds, new_capacity * sizeof(*tree.lit_leds)));
-        if (!new_lit_leds)
-        {
-            printf("Failed to grow tree lit_leds array.");
-            return;
-        }
-        tree.lit_leds = lit_leds;
-        tree.lit_led_capacity = new_capacity;
-    }
-
     u8 bus_relative_x = x % bus_width;
     b8 success = light_bus_led(&tree.busses[x / bus_width], bus_relative_x, y, color);
     if (!success)
@@ -153,7 +139,52 @@ void light_led(u8 x, u8 y, CHSV color)
         printf("Unsuccessful light_led call. View console.");
         return;
     }
-    tree.lit_leds[tree.lit_led_count++] = (LED){x, y, color};
+
+    for (u64 i = 0; i < tree.lit_led_count; i++)
+    {
+        LED* led = &tree.lit_leds[i];
+        // found existing LED
+        if (led->x == x && led->y == y)
+        {
+            // we are "clearing" it, so instead just shrink the array
+            if (color == tree.background_color)
+            {
+                memmove(led, led + 1, (tree.lit_led_count - i - 1) * sizeof(*led));
+                tree.lit_led_count--;
+            }
+            // we are changing its color
+            else
+            {
+                led->color = color;
+            }
+
+            // we are done tracking; we don't need to add the LED anymore
+            return;
+        }
+    }
+
+    // Only add LEDs that differ from the background.
+    if (color != tree.background_color)
+    {
+        // Grow array (if we have too many changes, just refuse to light more LEDs)
+        if (tree.lit_led_capacity == tree.lit_led_count)
+        {
+            u64 new_capacity = tree.lit_led_capacity * 2;
+            LED* new_lit_leds = (LED*)(realloc(tree.lit_leds, new_capacity * sizeof(*tree.lit_leds)));
+            // unlikely scenario.
+            if (!new_lit_leds)
+            {
+                printf("Failed to grow tree lit_leds array.");
+                // clear the LED color, since its not being tracked.
+                light_bus_led(&tree.busses[x / bus_width], bus_relative_x, y, tree.background_color);
+                return;
+            }
+            tree.lit_leds = new_lit_leds;
+            tree.lit_led_capacity = new_capacity;
+        }
+
+        tree.lit_leds[tree.lit_led_count++] = (LED){x, y, color};
+    }
 }
 
 void light_row(u8 y, CHSV color)
