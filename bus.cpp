@@ -82,22 +82,22 @@ Shows the indices of a bus (assuming strips per bus = 3)
   └─────────┴─────────┴─────────┴─────────┴─────────┴─────────┘
              BOTTOM (y = 0)
 */
-void light_bus_led(Bus* b, u16 x, u16 y, CRGB color)
+b8 light_bus_led(Bus* b, u16 x, u16 y, CRGB color)
 {
     if (!is_bus(b))
     {
         printf("Cannot light LED on empty bus.");
-        return;
+        return false;
     }
     if (x >= bus_width)
     {
         printf("Invalid bus x coordinate (%d) must be < %d", x, bus_width);
-        return;
+        return false;
     }
     if (y >= tree_height)
     {
         printf("Invalid bus y coordinate (%d) must be < %d", y, tree_height);
-        return;
+        return false;
     }
 
     if (x % 2 == 1)
@@ -106,6 +106,7 @@ void light_bus_led(Bus* b, u16 x, u16 y, CRGB color)
     }
     u16 index = (x * tree_height) + y;
     b->leds[index] = color;
+    return true;
 }
 
 void light_bus(Bus* b, CRGB color)

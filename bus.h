@@ -13,5 +13,5 @@ typedef struct
 Bus create_bus(u8 pin);
 void destroy_bus(Bus* b);
 // bus relative (x, y) coordinate
-void light_bus_led(Bus* b, u16 x, u16 y, CRGB color);
+b8 light_bus_led(Bus* b, u16 x, u16 y, CRGB color);
 void light_bus(Bus* b, CRGB color);
