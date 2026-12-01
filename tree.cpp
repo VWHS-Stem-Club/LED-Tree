@@ -100,6 +100,7 @@ u8 tree_get_brightness()
     return tree.brightness;
 }
 
+
 void light_led(u8 x, u8 y, CHSV color)
 {
     if (!initialized)
@@ -167,20 +168,6 @@ void light_column(u8 x, CHSV color)
     for (u8 y = 0; y < tree_height; y++)
     {
         light_led(x, y, color);
-    }
-}
-
-void light_tree(CHSV color)
-{
-    if(!initialized)
-    {
-        printf("Cannot light an led uninitialized tree. Call 'create_tree()' first.");
-        return;
-    }
-
-    for (u8 i = 0; i < num_busses; i++)
-    {
-        light_bus(&tree.busses[i], color);
     }
 }
 
@@ -320,19 +307,19 @@ void draw_line_s(Line line)
     }
 }
 
-Bus* get_bus(u8 bus_num)
+void light_tree(CHSV color)
 {
-    if (!initialized)
+    if(!initialized)
     {
         printf("Cannot give busses to an uninitialized tree. Call 'create_tree()' first.");
         return (Bus*){0};
+        return;
     }
-    if (bus_num >= num_busses)
+
+    for (u8 i = 0; i < num_busses; i++)
     {
-        printf("Cannot get invalid bus %d; must be < %d", bus_num, num_busses);
-        return NULL;
+        light_bus(&tree.busses[i], color);
     }
-    return &tree.busses[bus_num];
 }
 
 void tree_clear()
@@ -373,21 +360,17 @@ void tree_show()
     FastLED.show();
 }
 
-void set_background_color(CHSV color)
+Bus* get_bus(u8 bus_num)
 {
     if (!initialized)
     {
-        printf("Cannot set background color of uninitialized tree. Call 'create_tree()' first.");
-        return;
+        printf("Cannot give busses to an uninitialized tree. Call 'create_tree()' first.");
+        return NULL;
     }
-    tree.background_color = color;
-}
-
-CHSV get_background_color(){
-    if(!initialized)
+    if (bus_num >= num_busses)
     {
-        printf("Cannot get background color of uninitialized tree. Call 'create_tree()' first.");
-        return CHSV(0, 0,0);
+        printf("Cannot get invalid bus %d; must be < %d", bus_num, num_busses);
+        return NULL;
     }
-    return tree.background_color;
+    return &tree.busses[bus_num];
 }

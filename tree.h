@@ -33,6 +33,20 @@ void tree_set_brightness(u8 brightness);
 u8 tree_get_brightness();
 
 /**
+ *  @brief Sets the background color of the tree.
+ *  @param color The color to set as the background.
+ *  @status Untested
+ */
+void set_background_color(CHSV color);
+
+/**
+ *  @brief Gets the background of the tree.
+ *  @return color of tree in HSV format.
+ *  @status Untested
+ */
+CHSV get_background_color();
+
+/**
  *  @brief Lights an LED at a specific position with a given color.
  *  @param x The x-coordinate of the LED.
  *  @param y The y-coordinate of the LED.
@@ -99,14 +113,6 @@ void draw_line_s(Line line);
 void light_tree(CHSV color);
 
 /**
- *  @brief Gets a pointer to a specific bus.
- *  @param bus_num The index of the bus to retrieve.
- *  @return A pointer to the requested bus.
- *  @status Working
- */
-Bus* get_bus(u8 bus_num);
-
-/**
  *  @brief Clears the tree by setting all changed LEDs to the background color.
  *  @note must call light_tree() before calling this function, or unchanged LEDs will remain unlit.
  *  @status Working
@@ -120,15 +126,9 @@ void tree_clear();
 void tree_show();
 
 /**
- *  @brief Sets the background color of the tree.
- *  @param color The color to set as the background.
- *  @status Untested
+ *  @brief Gets a pointer to a specific bus.
+ *  @param bus_num The index of the bus to retrieve.
+ *  @return A pointer to the requested bus.
+ *  @status Working
  */
-void set_background_color(CHSV color);
-
-/**
- *  @brief Gets the background of the tree.
- *  @return color of tree in HSV format.
- *  @status Untested
- */
-CHSV get_background_color();
+Bus* get_bus(u8 bus_num);
