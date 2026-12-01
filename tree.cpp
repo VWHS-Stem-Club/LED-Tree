@@ -385,15 +385,11 @@ void tree_clear()
         return;
     }
 
-    for(u8 i = 0; i < tree.lit_led_count; i++)
+    for(u64 i = 0; i < tree.lit_led_count; i++)
     {
         u16 bus_relative_x = tree.lit_leds[i].x % bus_width;
         u16 y = tree.lit_leds[i].y;
         u8 index = tree.lit_leds[i].x / bus_width;
-        if (index > 1)
-        {
-            continue;
-        }
         light_bus_led(&tree.busses[index], bus_relative_x, y, tree.background_color);
     }
 
