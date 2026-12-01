@@ -268,14 +268,14 @@ void draw_circle_s(Circle circle)
      *  just follow these constraints
     */
 
-    u32 radius_squared = circle.radius * circle.radius;
-    u32 inner_radius = circle.radius - circle.thickness;
-    u32 inner_radius_squared = inner_radius * inner_radius;
+    u64 radius_squared = (u64)(circle.radius) * circle.radius;
+    u32 inner_radius = circle.thickness == 0 ? 0 : circle.radius - circle.thickness;
+    u64 inner_radius_squared = (u64)(inner_radius) * inner_radius;
     for (i16 dx = -((i16)(circle.radius)); dx <= ((i16)(circle.radius)); dx++)
     {
         for (i16 dy = -((i16)(circle.radius)); dy <= ((i16)(circle.radius)); dy++)
         {
-            i32 length = dx * dx + dy * dy;
+            u64 length = (i64)(dx) * dx + (i64)(dy) * dy;
             if (length > radius_squared || length < inner_radius_squared)
             {
                 continue;
@@ -307,7 +307,7 @@ void draw_circle_s(Circle circle)
             }
 
             i32 x = circle.x + dx;
-            x = (x % num_strips + num_strips) % num_strips;
+            x = (x % tree_width + tree_width) % tree_width;
             light_led(x, y, circle.color);
         }
     }
