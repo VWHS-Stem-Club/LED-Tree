@@ -18,7 +18,7 @@ typedef struct
  *  @param y y
  *  @param width The width of the rectangle
  *  @param height The height of the rectangle
- *  @param thickness How thick the rectangle is
+ *  @param thickness How thick the rectangle is (thickness = 0 means filled)
  *  @param color The color of the rectangle
  */
 Rect rect_create(u16 x, u16 y, u16 width, u16 height, u8 thickness, CHSV color);

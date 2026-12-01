@@ -236,13 +236,9 @@ void draw_rectangle_s(Rect rect)
 
     for (u16 dx = 0; dx < rect.width; dx++)
     {
-        if (dx > rect.thickness)
-        {
-            continue;
-        }
         for (u16 dy = 0; dy < rect.height; dy++)
         {
-            if (dy > rect.thickness)
+            if (rect.thickness != 0 && dx >= rect.thickness && dy >= rect.thickness && dx < rect.width - rect.thickness && dy < rect.height - rect.thickness)
             {
                 continue;
             }
@@ -251,8 +247,8 @@ void draw_rectangle_s(Rect rect)
             i32 x = (i32)(rect.x + dx);
             if (y >= 0 && y < tree_height)
             {
-                x = (x % num_strips + num_strips) % num_strips;
-                light_led(rect.x + dx, rect.y + dy, rect.color);
+                x = (x % tree_width + tree_width) % tree_width;
+                light_led(x, y, rect.color);
             }
         }
     }
