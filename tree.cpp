@@ -334,7 +334,7 @@ void draw_line_s(Line line)
     {
         if (y >= 0 && y < tree_height)
         {
-            i32 renderx = (x % num_strips + num_strips) % num_strips;
+            i32 renderx = (x % tree_width + tree_width) % tree_width;
             light_led(renderx, y, line.color);
         }
 
