@@ -6,11 +6,11 @@
 typedef struct
 {
     u8 bus_index;
-    u8 logical_bus;
+    u8 pin;
     CRGB* leds;
 } Bus;
 
-Bus create_bus(u8 logical_bus);
+Bus create_bus(u8 pin);
 void destroy_bus(Bus* b);
 // bus relative (x, y) coordinate
 void light_bus_led(Bus* b, u16 x, u16 y, CRGB color);

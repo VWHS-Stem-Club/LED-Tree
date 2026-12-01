@@ -32,9 +32,6 @@ void stripes()
 void spiral()
 {
     const u8 snake_length = 25;
-    const u8 tree_width = strips_per_bus * 2 * 4;
-    const u8 tree_height = LEDs_per_strip / 2;
-
     tree_clear();
 
     // Draw the snake.
