@@ -7,6 +7,8 @@
 static_assert(starting_pin >= 16);
 static_assert(starting_pin + num_busses - 1 <= 19);
 
+static u8 bus_index = 0;
+
 static b8 is_bus(Bus* b)
 {
     return b && b->leds;
