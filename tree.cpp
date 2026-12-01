@@ -8,7 +8,7 @@
 
 typedef struct
 {
-    Bus busses[4];
+    Bus busses[num_busses];
     u16 change_count;
     u64 changes_capacity;
     LED* changes;
@@ -29,9 +29,13 @@ void create_tree()
     initialized = true;
     tree.brightness = brightness_scalar;
     FastLED.setBrightness(brightness_scalar);
-    // ignore this for now because we don't know the numbers
-    //    FastLED.setMaxPowerInVoltsAndMilliamps(LED_max_volts, LED_max_amps);
+    // ignore this for now because we don't know the numbers (talk to coach ASAP)
+    // FastLED.setMaxPowerInVoltsAndMilliamps(LED_max_volts, LED_max_amps);
 
+    // default to no background color
+    tree.background_color = CHSV(0, 0, 0);
+
+    // Set up dynamic array for changes
     tree.change_count = 0;
     tree.changes_capacity = 128;
     tree.changes = (LED*)(malloc(sizeof(*tree.changes) * tree.changes_capacity));
@@ -43,13 +47,20 @@ void create_tree()
     }
     memset(tree.changes, 0, sizeof(*tree.changes) * tree.changes_capacity);
 
-    tree.busses[0] = create_bus(PIN_1);
-    tree.busses[1] = create_bus(PIN_2);
-    tree.busses[2] = create_bus(PIN_3);
-    tree.busses[3] = create_bus(PIN_4);
-    FastLED.show();
+    // This will work in the future, we NEED to have it in line. 16, 17, 18. Needs to go either left -> right, or right -> left. We cannot skip numbers, or the code will be ugly.
+/*
+    for (u8 i = 0; i < num_busses; i++)
+    {
+        tree.busses[i] = create_bus(i + starting_pin);
+    }
+*/
 
-    tree.background_color = CHSV(0, 0, 0);
+    // for now, since it is ugly, manually do it on the pins we do have.
+    tree.busses[0] = create_bus(16);
+    tree.busses[1] = create_bus(18);
+
+    tree_clear();
+    FastLED.show();
 }
 
 void destroy_tree()
@@ -60,7 +71,7 @@ void destroy_tree()
         return;
     }
     initialized = false;
-    for (u8 i = 0; i < 4; i++)
+    for (u8 i = 0; i < num_busses; i++)
     {
         destroy_bus(&tree.busses[i]);
     }
@@ -97,8 +108,12 @@ void light_led(u8 x, u8 y, CHSV color)
         return;
     }
     u8 bus_relative_x = x % (strips_per_bus * 2);
-    CRGB col = color;
-    light_bus_led(&tree.busses[x / (strips_per_bus * 2)], bus_relative_x, y, col);
+    u8 index = x / (strips_per_bus * 2);
+    if (index > 1)
+    {
+        return;
+    }
+    light_bus_led(&tree.busses[index], bus_relative_x, y, color);
 
     if (tree.changes_capacity == tree.change_count)
     {
@@ -112,7 +127,8 @@ void light_led(u8 x, u8 y, CHSV color)
         tree.changes = new_changes;
         tree.changes_capacity = new_capacity;
     }
-    tree.changes[tree.change_count++] = (LED){x, y, col};
+
+    tree.changes[tree.change_count++] = (LED){x, y, color};
 }
 
 void light_row(u8 y, CHSV color)
@@ -162,7 +178,7 @@ void light_tree(CHSV color)
         return;
     }
 
-    for (u8 i = 0; i < 4; i++)
+    for (u8 i = 0; i < num_busses; i++)
     {
         light_bus(&tree.busses[i], color);
     }
@@ -311,9 +327,11 @@ Bus* get_bus(u8 bus_num)
         printf("Cannot give busses to an uninitialized tree. Call 'create_tree()' first.");
         return (Bus*){0};
     }
-
-    if (bus_num != 2)
-    { return nullptr; }
+    if (bus_num >= num_busses)
+    {
+        printf("Cannot get invalid bus %d; must be < %d", bus_num, num_busses);
+        return NULL;
+    }
     return &tree.busses[bus_num];
 }
 
@@ -325,13 +343,18 @@ void tree_clear()
         return;
     }
 
-    for(int i = 0; i < tree.change_count; i++)
+    for(u8 i = 0; i < tree.change_count; i++)
     {
         u16 bus_relative_x = tree.changes[i].x % (strips_per_bus * 2);
         u16 y = tree.changes[i].y;
-        CRGB color = tree.background_color;
-        light_bus_led(&tree.busses[tree.changes[i].x / (strips_per_bus * 2)], bus_relative_x, y, color);
+        u8 index = tree.changes[i].x / (strips_per_bus * 2);
+        if (index > 1)
+        {
+            continue;
+        }
+        light_bus_led(&tree.busses[index], bus_relative_x, y, tree.background_color);
     }
+
     tree.change_count = 0;
 }
 
@@ -342,6 +365,10 @@ void tree_show()
         printf("Cannot show uninitialized tree. Call 'create_tree()' first.");
         return;
     }
+    if (tree.change_count == 0)
+    {
+        return;
+    }
 
     FastLED.show();
 }
@@ -350,20 +377,17 @@ void set_background_color(CHSV color)
 {
     if (!initialized)
     {
-<<<<<<< HEAD
-        printf("Cannot get background color of an uninitialized tree. Call 'create_tree()' first.");
-=======
         printf("Cannot set background color of uninitialized tree. Call 'create_tree()' first.");
->>>>>>> ae5ac73 (Shape-Drawing: added initialization guards, reverted changes to light_led)
         return;
     }
     tree.background_color = color;
 }
 
 CHSV get_background_color(){
-    if(!initialized){
+    if(!initialized)
+    {
         printf("Cannot get background color of uninitialized tree. Call 'create_tree()' first.");
-        return CHSV(0,0,0);
+        return CHSV(0, 0,0);
     }
     return tree.background_color;
 }

@@ -35,16 +35,7 @@ void spiral()
     const u8 tree_width = strips_per_bus * 2 * 4;
     const u8 tree_height = LEDs_per_strip / 2;
 
-    static bool initialized = false;
-
-    // Clear the previous tail.
-    if (initialized)
-    {
-        u8 clearx = (x + snake_length - 2) % tree_width;
-        u8 cleary = (y + snake_length - 2) % tree_height;
-
-        light_led(clearx, cleary, CHSV(0, 0, 0));
-    }
+    tree_clear();
 
     // Draw the snake.
     for (u8 i = 0; i < snake_length; i++)
@@ -54,8 +45,6 @@ void spiral()
 
         light_led(renderx, rendery, color);
     }
-
-    initialized = true;
 
     // Advance the snake.
     x = (x + 1) % tree_width;
