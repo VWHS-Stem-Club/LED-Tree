@@ -100,6 +100,26 @@ u8 tree_get_brightness()
     return tree.brightness;
 }
 
+void set_background_color(CHSV color)
+{
+    if (!initialized)
+    {
+        printf("Cannot set background color of uninitialized tree. Call 'create_tree()' first.");
+        return;
+    }
+    tree.background_color = color;
+}
+
+CHSV get_background_color(){
+    if(!initialized)
+    {
+        printf("Cannot get background color of uninitialized tree. Call 'create_tree()' first.");
+        return CHSV(0, 0,0);
+    }
+    return tree.background_color;
+}
+
+
 
 void light_led(u8 x, u8 y, CHSV color)
 {
