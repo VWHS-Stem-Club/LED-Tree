@@ -47,16 +47,11 @@ void create_tree()
     memset(tree.lit_leds, 0, sizeof(*tree.lit_leds) * tree.lit_led_capacity);
 
     // This will work in the future, we NEED to have it in line. 16, 17, 18. Needs to go either left -> right, or right -> left. We cannot skip numbers, or the code will be ugly.
-/*
+
     for (u8 i = 0; i < num_busses; i++)
     {
         tree.busses[i] = create_bus(i + starting_pin);
     }
-*/
-
-    // for now, since it is ugly, manually do it on the pins we do have.
-    tree.busses[0] = create_bus(16);
-    tree.busses[1] = create_bus(18);
 
     tree_clear();
     FastLED.show();

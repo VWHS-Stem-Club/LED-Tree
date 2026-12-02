@@ -10,23 +10,10 @@ static CHSV color = CHSV(0, 255, 255);
 
 void stripes()  
 {
-    for (u8 y = 0; y < LEDs_per_strip / 2; y++)
-    {
-        if (x == 0)
-        {
-          light_led(strips_per_bus * 2 - 1, y, CHSV(0, 0, 0));
-        }
-        else
-        {
-          light_led(x - 1, y, CHSV(0, 0, 0));
-        }
-
-        light_led(x, y, color);
-    }
+    tree_clear();
+    light_column(x, color);
     tree_show();
-    delay(30);
-    x++;
-    x %= (strips_per_bus * 2);
+    x = (x + 1) % tree_width;
 }
 
 void spiral()
@@ -60,7 +47,8 @@ void loop() {
     t += 1;
     color = CHSV((u8)(lerp(0.0f, 255.0f, t)), 255, 255);
     // stripes();
-    spiral();
+    //
+    // spiral();
     // light_tree(color);
     tree_show();
 }
