@@ -27,3 +27,19 @@ void spiral_up(Spiral* s)
     s->x = (s->x + s->direction + tree_width) % tree_width;
     s->y = (s->y + 1) % tree_height;
 }
+
+void spiral_down(Spiral* s)
+{
+    // Draw the snake.
+    for (u8 i = 0; i < s->length; i++)
+    {
+        u8 renderx = (s->x + tree_width + (s->direction * i) % tree_width) % tree_width;
+        u8 rendery = (s->y + tree_height - i) % tree_height;
+        light_led(renderx, rendery, s->color);
+    }
+
+    // Advance the snake.
+    s->x = (s->x + s->direction + tree_width) % tree_width;
+    s->y = (s->y + tree_height - 1) % tree_height;
+}
+

@@ -35,8 +35,8 @@ void loop() {
     s1.color = color;
     s2.color = color;
     tree_clear();
-    spiral_up(&s1);
-    spiral_up(&s2);
+    spiral_down(&s1);
+    // spiral_up(&s2);
 
     tree_show();
     delay(50);
