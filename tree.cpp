@@ -62,7 +62,7 @@ void destroy_tree()
 {
     if (!initialized)
     {
-        printf("Cannot destroy uninitialized tree. Call 'create_tree()' first.");
+        printf("Cannot destroy uninitialized tree. Call 'create_tree()' first.\n");
         return;
     }
     for (u8 i = 0; i < num_busses; i++)
