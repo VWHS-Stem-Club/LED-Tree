@@ -110,7 +110,7 @@ void draw_line_s(Line line);
  *  @param color The color to set the LED to.
  *  @status Working
  */
-void light_tree(CHSV color);
+void tree_light(CHSV color);
 
 /**
  *  @brief Clears the tree by setting all changed LEDs to the background color.

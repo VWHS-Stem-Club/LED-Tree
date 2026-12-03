@@ -28,8 +28,6 @@ void create_tree()
     }
     tree.brightness = brightness_scalar;
     FastLED.setBrightness(brightness_scalar);
-    // ignore this for now because we don't know the numbers (talk to coach ASAP)
-    // FastLED.setMaxPowerInVoltsAndMilliamps(LED_max_volts, LED_max_amps);
 
     // default to no background color
     tree.background_color = CHSV(0, 0, 0);
@@ -354,12 +352,11 @@ void draw_line_s(Line line)
     }
 }
 
-void light_tree(CHSV color)
+void tree_light(CHSV color)
 {
     if(!initialized)
     {
         printf("Cannot give busses to an uninitialized tree. Call 'create_tree()' first.");
-        return (Bus*){0};
         return;
     }
 
