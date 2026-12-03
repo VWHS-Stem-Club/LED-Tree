@@ -4,6 +4,9 @@
 #include <FastLED.h>
 #include <stdio.h>
 
+static_assert(starting_pin >= 16);
+static_assert(starting_pin + num_busses - 1 <= 19);
+
 static u8 bus_index = 0;
 
 static b8 is_bus(Bus* b)
@@ -11,11 +14,17 @@ static b8 is_bus(Bus* b)
     return b && b->leds;
 }
 
-Bus create_bus(u8 logical_bus)
+Bus create_bus(u8 pin)
 {
+    if (pin < starting_pin || pin >= starting_pin + num_busses)
+    {
+        printf("Invalid LED pin: %d. Must be in range [%d, %d]", pin, starting_pin, starting_pin + num_busses);
+        return (Bus){0};
+    }
+
     Bus b =  (Bus){
-        .bus_index = bus_index++,
-        .logical_bus = logical_bus,
+        .bus_index = bus_index,
+        .pin = pin,
         .leds = (CRGB*)(malloc(sizeof(CRGB) * LEDs_per_bus))
     };
     if (!b.leds)
@@ -24,22 +33,29 @@ Bus create_bus(u8 logical_bus)
         return (Bus){0};
     }
     memset(b.leds, 0, sizeof(CRGB) * LEDs_per_bus);
-    if (logical_bus == 16)
+
+    // Make sure the lowest & highest case number reflects the static assert at the top.
+    switch (pin)
     {
-        FastLED.addLeds<WS2811, 16, RGB>(b.leds, 0, LEDs_per_bus);
+        case 16:
+            FastLED.addLeds<WS2811, 16, RGB>(b.leds, 0, LEDs_per_bus);
+            break;
+        case 17:
+            FastLED.addLeds<WS2811, 17, RGB>(b.leds, 0, LEDs_per_bus);
+            break;
+        case 18:
+            FastLED.addLeds<WS2811, 18, RGB>(b.leds, 0, LEDs_per_bus);
+            break;
+        case 19:
+            FastLED.addLeds<WS2811, 19, RGB>(b.leds, 0, LEDs_per_bus);
+            break;
+        default:
+            printf("Invalid LED pin: %d\n", pin);
+            free(b.leds);
+            return (Bus){0};
     }
-    else if (logical_bus == 17)
-    {
-        FastLED.addLeds<WS2811, 17, RGB>(b.leds, 0, LEDs_per_bus);
-    }
-    else if (logical_bus == 18)
-    {
-        FastLED.addLeds<WS2811, 18, RGB>(b.leds, 0, LEDs_per_bus);
-    }
-    else if (logical_bus == 19)
-    {
-        FastLED.addLeds<WS2811, 19, RGB>(b.leds, 0, LEDs_per_bus);
-    }
+
+    bus_index++;
     return b;
 }
 
@@ -54,26 +70,45 @@ void destroy_bus(Bus* b)
     *b = (Bus){0};
 }
 
-
-void light_bus_led(Bus* b, u16 x, u16 y, CRGB color)
+/*
+Shows the indices of a bus (assuming strips per bus = 3)
+             TOP (y = 74)
+  x=0       x=1       x=2       x=3       x=4       x=5
+  ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐
+  │   74    │   75    │   224   │   225   │   374   │   375   │
+  │   73    │   76    │   223   │   226   │   373   │   376   │
+  │   72    │   77    │   222   │   227   │   372   │   377   │
+  │   ..    │   ..    │   ..    │   ..    │   ..    │   ..    │
+  │   1     │   148   │   151   │   298   │   301   │   448   │
+  │   0     │   149   │   150   │   299   │   300   │   449   │
+  └─────────┴─────────┴─────────┴─────────┴─────────┴─────────┘
+             BOTTOM (y = 0)
+*/
+b8 light_bus_led(Bus* b, u16 x, u16 y, CRGB color)
 {
     if (!is_bus(b))
     {
         printf("Cannot light LED on empty bus.");
-        return;
+        return false;
+    }
+    if (x >= bus_width)
+    {
+        printf("Invalid bus x coordinate (%d) must be < %d", x, bus_width);
+        return false;
+    }
+    if (y >= tree_height)
+    {
+        printf("Invalid bus y coordinate (%d) must be < %d", y, tree_height);
+        return false;
     }
 
     if (x % 2 == 1)
     {
-        y = (LEDs_per_strip / 2) - y;
+       y = tree_height - 1 - y;
     }
-    u16 index = (x * (LEDs_per_strip / 2)) + y;
-    if (index >= LEDs_per_bus)
-    {
-        printf("(%d, %d) is not a valid position. Index = %d", x, y, index);
-        return;
-    }
+    u16 index = (x * tree_height) + y;
     b->leds[index] = color;
+    return true;
 }
 
 void light_bus(Bus* b, CRGB color)

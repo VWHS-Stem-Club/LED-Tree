@@ -16,6 +16,3 @@ typedef int64_t i64;
 
 typedef u8 b8;
 typedef u32 b32;
-
-#define true (1)
-#define false (0)
