@@ -121,13 +121,14 @@ void light_led(u8 x, u8 y, CHSV color)
         printf("Cannot light LEDs on an uninitialized tree. Call 'create_tree()' first.");
         return;
     }
+    x = tree_width - x - 1;
     if (x >= tree_width || y >= tree_height)
     {
         printf("Invalid tree coordinates (%d, %d).\n", x, y);
         return;
     }
 
-    u8 bus_relative_x = x % bus_width;
+    u8 bus_relative_x = (x % bus_width);
     b8 success = light_bus_led(&tree.busses[x / bus_width], bus_relative_x, y, color);
     if (!success)
     {
