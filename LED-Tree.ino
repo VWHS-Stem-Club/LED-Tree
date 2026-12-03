@@ -38,10 +38,6 @@ void loop() {
     spiral_up(&s1);
     spiral_up(&s2);
 
-    // draw_rectangle(tree_width / 2, tree_height / 2, 5, 5, 0, CHSV(0, 0, 255));
-    // stripes();
-    // draw_circle(tree_width / 2, tree_height - y, 4, 0, 2 * PI, 0, color);
     tree_show();
-    // tree_light(color);
     delay(50);
 }
