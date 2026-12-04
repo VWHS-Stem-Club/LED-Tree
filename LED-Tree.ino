@@ -4,6 +4,7 @@
 #include "tree.h"
 #include "config.h"
 #include "spiral.h"
+#include "candy_cane.h"
 
 static u8 x = 0;
 static u8 y = 0;
@@ -11,7 +12,7 @@ static u8 t = 0;
 static CHSV color = CHSV(0, 255, 255);
 static Spiral s1 = (Spiral){0};
 static Spiral s2 = (Spiral){0};
-static Spiral s2 = (Spiral){0};
+static Candy_Cane c = (Candy_Cane){0};
 
 void stripes()  
 {
@@ -27,6 +28,7 @@ void setup() {
     tree_light(CHSV(0, 0, 0));
     s1 = create_spiral(0, 0, 25, 1, color);
     s2 = create_spiral(0, 5, 25, -1, color);
+    c = create_candy_cane();
     t = 0;
 }
 
@@ -36,7 +38,8 @@ void loop() {
     s1.color = color;
     s2.color = color;
     tree_clear();
-    spiral_down(&s1);
+    candy_cane(&c);
+    // spiral_down(&s1);
     // spiral_up(&s2);
 
     tree_show();
