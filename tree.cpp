@@ -359,7 +359,10 @@ void light_tree(CHSV color)
     if(!initialized)
     {
         printf("Cannot give busses to an uninitialized tree. Call 'create_tree()' first.");
+<<<<<<< HEAD
         //return (Bus*){0};
+=======
+>>>>>>> e9912eef5d5622abdea9b23c15b14f68ae1fc0bd
         return;
     }
 
