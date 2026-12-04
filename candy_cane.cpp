@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 #include "config.h"
 
 Candy_Cane create_candy_cane()
