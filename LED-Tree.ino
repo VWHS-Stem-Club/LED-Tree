@@ -42,7 +42,7 @@ void spiral_build(){
         {
             light_led(row, column, CHSV(90,255,255));
             tree_show();
-            delay(10);
+            delay(5);
         }
     }
 }
