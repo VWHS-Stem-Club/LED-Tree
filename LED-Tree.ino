@@ -11,6 +11,7 @@ static u8 t = 0;
 static CHSV color = CHSV(0, 255, 255);
 static Spiral s1 = (Spiral){0};
 static Spiral s2 = (Spiral){0};
+static Spiral s2 = (Spiral){0};
 
 void stripes()  
 {
