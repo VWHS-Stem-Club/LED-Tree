@@ -3,11 +3,14 @@
 #include "bus.h"
 #include "tree.h"
 #include "config.h"
+#include "spiral.h"
 
 static u8 x = 0;
 static u8 y = 0;
 static u8 t = 0;
 static CHSV color = CHSV(0, 255, 255);
+static Spiral s1 = (Spiral){0};
+static Spiral s2 = (Spiral){0};
 
 void stripes()  
 {
@@ -17,42 +20,24 @@ void stripes()
     x = (x + 1) % tree_width;
 }
 
-void spiral()
-{
-    const u8 snake_length = 25;
-
-    // Draw the snake.
-    for (u8 i = 0; i < snake_length; i++)
-    {
-        u8 renderx = (x + i) % tree_width;
-        u8 rendery = (y + i) % tree_height;
-
-        light_led(renderx, rendery, color);
-    }
-
-    // Advance the snake.
-    x = (x + 1) % tree_width;
-    y = (y + 1) % tree_height;
-}
-
 void setup() {
     create_tree();
-    set_background_color(CHSV(0, 255, 255));
-    light_tree(CHSV(0, 0, 0));
+    set_background_color(CHSV(90, 230, 120));
+    tree_light(CHSV(0, 0, 0));
+    s1 = create_spiral(0, 0, 25, 1, color);
+    s2 = create_spiral(0, 5, 25, -1, color);
     t = 0;
 }
 
 void loop() {
     t += 1;
     color = CHSV((u8)(lerp(0.0f, 255.0f, t)), 255, 255);
-    CHSV col = CHSV(0, 255, 255);
-
-    // draw_rectangle(tree_width / 2, tree_height / 2, 5, 5, 0, CHSV(0, 0, 255));
+    s1.color = color;
+    s2.color = color;
     tree_clear();
-    // stripes();
-    spiral();
-    draw_circle(tree_width / 2, tree_height - y, 4, 0, 2 * PI, 0, color);
+    spiral_down(&s1);
+    // spiral_up(&s2);
+
     tree_show();
-    // light_tree(color);
-    delay(5);
+    delay(50);
 }

@@ -2,7 +2,7 @@
 
 #define strips_per_bus (3)
 #define LEDs_per_bus (LEDs_per_strip * strips_per_bus)
-#define brightness_scalar (64)
+#define brightness_scalar (155)
 
 #define LED_max_volts (5)
 #define LED_max_amps (2500)
