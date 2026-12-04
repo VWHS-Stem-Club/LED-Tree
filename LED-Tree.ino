@@ -36,11 +36,11 @@ void spiral()
 }
 
 void spiral_build(){
-    for (u8 column = 0; column < tree_width; column++)
+    for (u8 column = 0; column < tree_height; column++)
     {
-        for (u8 row = 0; row < tree_height; row++)
+        for (u8 row = 0; row < tree_width; row++)
         {
-            light_led(row, column, COLOR.GREEN);
+            light_led(row, column, CHSV(90,255,255));
             tree_show();
             delay(10);
         }
@@ -67,5 +67,5 @@ void loop() {
     spiral_build();
     tree_show();
     // light_tree(color);
-    delay(5);
+    //delay(5);
 }
