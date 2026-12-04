@@ -7,5 +7,5 @@ typedef struct
     Spiral spirals[12];
 } Candy_Cane;
 
-Candy_Cane create_candy_cane(u8 x, u8 y, u8 length, i8 direction);
+Candy_Cane create_candy_cane();
 void candy_cane(Candy_Cane* cane);

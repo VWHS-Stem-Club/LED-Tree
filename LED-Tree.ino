@@ -13,8 +13,10 @@ static u8 t = 0;
 static CHSV color = CHSV(0, 255, 180);
 static Spiral s1 = (Spiral){0};
 static Spiral s2 = (Spiral){0};
+<<<<<<< HEAD
 static CHSV colors[] = {CHSV(0, 0, 150), CHSV(85, 255, 150), CHSV(0, 0, 150)};
 static Snowfall snowfall = (Snowfall){0};
+>>>>>>> f22225f (Candy-Canes-Pattern: Sheridan - test this pls)
 
 void setup() {
     create_tree();
@@ -22,6 +24,7 @@ void setup() {
     tree_light(CHSV(150, 255, 150));
     s1 = create_spiral(0, 0, 25, 1, color);
     s2 = create_spiral(0, 5, 25, -1, color);
+    c = create_candy_cane();
     t = 0;
     snowfall = snowfall_create(30, 1, CHSV(0, 0, 255));
 }
