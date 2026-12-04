@@ -35,16 +35,17 @@ void spiral()
     y = (y + 1) % tree_height;
 }
 
-void spiral_build(){
-    for (u8 column = 0; column < tree_height; column++)
+void spiral_build(CHSV color){
+    for (u8 y = 0; y < tree_height; y++)
     {
-        for (u8 row = 0; row < tree_width; row++)
+        for (u8 x = 0; x < tree_width; x++)
         {
-            light_led(row, column, CHSV(90,255,255));
+            light_led(x, y, color);
             tree_show();
             delay(10);
         }
     }
+
 }
 
 void setup() {
@@ -62,9 +63,11 @@ void loop() {
     // draw_rectangle(tree_width / 2, tree_height / 2, 5, 5, 0, CHSV(0, 0, 255));
     tree_clear();
     // stripes();
-    //spiral();
     //draw_circle(tree_width / 2, tree_height - y, 4, 0, 2 * PI, 0, color);
-    spiral_build();
+    spiral_build(CHSV(90,255,255));
+    spiral_build(CHSV(180,255,255));
+    spiral_build(CHSV(255,255,255));
+    spiral();
     tree_show();
     // light_tree(color);
     //delay(5);
