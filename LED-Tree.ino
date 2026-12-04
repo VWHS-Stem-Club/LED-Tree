@@ -18,37 +18,6 @@ void stripes()
     x = (x + 1) % tree_width;
 }
 
-void spiral()
-{
-    const u8 snake_length = 25;
-
-    // Draw the snake.
-    for (u8 i = 0; i < snake_length; i++)
-    {
-        u8 renderx = (x + i) % tree_width;
-        u8 rendery = (y + i) % tree_height;
-
-        light_led(renderx, rendery, color);
-    }
-
-    // Advance the snake.
-    x = (x + 1) % tree_width;
-    y = (y + 1) % tree_height;
-}
-
-void spiral_build(u8 del, CHSV color){
-    for (u8 y = 0; y < tree_height; y+=2)
-    {
-        for (u8 x = 0; x < tree_width; x++)
-        {
-            light_led(x, y, color);
-            light_led(x,y+1,color);
-            tree_show();
-            delayMicroseconds(del);
-        }
-    }
-
-}
 
 void setup() {
     create_tree();
