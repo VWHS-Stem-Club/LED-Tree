@@ -35,6 +35,18 @@ void spiral()
     y = (y + 1) % tree_height;
 }
 
+void spiral_build(){
+    for (u8 row = 0; row < tree_width; row++)
+    {
+        for (u8 column = 0; column < tree_height; column++)
+        {
+            light_led(row, column, COLOR.GREEN);
+            tree_show();
+            delay(10);
+        }
+    }
+}
+
 void setup() {
     create_tree();
     set_background_color(CHSV(0, 255, 255));
