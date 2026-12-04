@@ -4,9 +4,13 @@
 #include "tree.h"
 #include "config.h"
 #include "spiral.h"
+<<<<<<< HEAD
 #include "horizontal_stripes.h"
 #include "snowfall.h"
 #include "vertical_stripes.h"
+=======
+#include "candy_cane.h"
+>>>>>>> f22225f (Candy-Canes-Pattern: Sheridan - test this pls)
 
 static u8 x = 0;
 static u8 y = 0;
