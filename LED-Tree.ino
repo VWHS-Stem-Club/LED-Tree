@@ -4,6 +4,7 @@
 #include "tree.h"
 #include "config.h"
 #include "spiral.h"
+#include "horizontal_stripes.h"
 
 static u8 x = 0;
 static u8 y = 0;
@@ -11,6 +12,7 @@ static u8 t = 0;
 static CHSV color = CHSV(0, 255, 255);
 static Spiral s1 = (Spiral){0};
 static Spiral s2 = (Spiral){0};
+static CHSV colors[] = {CHSV(0, 0, 150), CHSV(85, 255, 150), CHSV(0, 0, 150)};
 
 void stripes()  
 {
@@ -43,5 +45,5 @@ void loop() {
     spiral_build(CHSV(255,255,255));
     spiral();
     tree_show();
-    delay(50);
+    delay(1);
 }
