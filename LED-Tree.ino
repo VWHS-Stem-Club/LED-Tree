@@ -5,6 +5,7 @@
 #include "config.h"
 #include "spiral.h"
 #include "horizontal_stripes.h"
+#include "snowfall.h"
 
 static u8 x = 0;
 static u8 y = 0;
@@ -13,22 +14,16 @@ static CHSV color = CHSV(0, 255, 255);
 static Spiral s1 = (Spiral){0};
 static Spiral s2 = (Spiral){0};
 static CHSV colors[] = {CHSV(0, 0, 150), CHSV(85, 255, 150), CHSV(0, 0, 150)};
-
-void stripes()  
-{
-    tree_clear();
-    light_column(x, color);
-    tree_show();
-    x = (x + 1) % tree_width;
-}
+static Snowfall snowfall = (Snowfall){0};
 
 void setup() {
     create_tree();
     set_background_color(CHSV(90, 230, 120));
-    tree_light(CHSV(0, 0, 0));
+    tree_light(CHSV(150, 255, 150));
     s1 = create_spiral(0, 0, 25, 1, color);
     s2 = create_spiral(0, 5, 25, -1, color);
     t = 0;
+    snowfall = snowfall_create(30, 1, CHSV(0, 0, 255));
 }
 
 void loop() {
@@ -37,13 +32,14 @@ void loop() {
     s1.color = color;
     s2.color = color;
     tree_clear();
-    // stripes();
-    //spiral();
-    //draw_circle(tree_width / 2, tree_height - y, 4, 0, 2 * PI, 0, color);
-    spiral_build(CHSV(90,255,255));
-    spiral_build(CHSV(180,255,255));
-    spiral_build(CHSV(255,255,255));
-    spiral();
+
+    // spiral_build(CHSV(90,255,255));
+    // spiral_build(CHSV(180,255,255));
+    // spiral_build(CHSV(255,255,255));
+    // spiral_down(&s1);
+    // spiral_up(&s2);
+    snowfall_update(&snowfall);
+
     tree_show();
     delay(1);
 }
