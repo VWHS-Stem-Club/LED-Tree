@@ -23,7 +23,7 @@ void create_tree()
 {
     if (initialized)
     {
-        printf("Tree already initialized. Call 'destroy_tree()' first.");
+        printf("Tree already initialized. Call 'destroy_tree()' first.\n");
         return;
     }
     tree.brightness = brightness_scalar;
@@ -38,7 +38,7 @@ void create_tree()
     tree.lit_leds = (LED*)(malloc(sizeof(*tree.lit_leds) * tree.lit_led_capacity));
     if (!tree.lit_leds)
     {
-        printf("Failed to allocate tree lit_leds array.");
+        printf("Failed to allocate tree lit_leds array.\n");
         initialized = false;
         return;
     }
@@ -76,7 +76,7 @@ void tree_set_brightness(u8 brightness)
 {
     if (!initialized)
     {
-        printf("Cannot configure brightness of uninitialized tree. Call 'create_tree()' first.");
+        printf("Cannot configure brightness of uninitialized tree. Call 'create_tree()' first.\n");
         return;
     }
     FastLED.setBrightness(brightness);
@@ -87,7 +87,7 @@ u8 tree_get_brightness()
 {
     if (!initialized)
     {
-        printf("Cannot retrieve brightness of uninitialized tree. Call 'create_tree()' first.");
+        printf("Cannot retrieve brightness of uninitialized tree. Call 'create_tree()' first.\n");
         return 0;
     }
     return tree.brightness;
@@ -97,7 +97,7 @@ void set_background_color(CHSV color)
 {
     if (!initialized)
     {
-        printf("Cannot set background color of uninitialized tree. Call 'create_tree()' first.");
+        printf("Cannot set background color of uninitialized tree. Call 'create_tree()' first.\n");
         return;
     }
     tree.background_color = color;
@@ -106,7 +106,7 @@ void set_background_color(CHSV color)
 CHSV get_background_color(){
     if(!initialized)
     {
-        printf("Cannot get background color of uninitialized tree. Call 'create_tree()' first.");
+        printf("Cannot get background color of uninitialized tree. Call 'create_tree()' first.\n");
         return CHSV(0, 0,0);
     }
     return tree.background_color;
@@ -116,7 +116,7 @@ void light_led(u8 x, u8 y, CHSV color)
 {
     if (!initialized)
     {
-        printf("Cannot light LEDs on an uninitialized tree. Call 'create_tree()' first.");
+        printf("Cannot light LEDs on an uninitialized tree. Call 'create_tree()' first.\n");
         return;
     }
     x = tree_width - x - 1;
@@ -130,7 +130,7 @@ void light_led(u8 x, u8 y, CHSV color)
     b8 success = light_bus_led(&tree.busses[x / bus_width], bus_relative_x, y, color);
     if (!success)
     {
-        printf("Unsuccessful light_led call. View console.");
+        printf("Unsuccessful light_led call. View console.\n");
         return;
     }
 
@@ -168,7 +168,7 @@ void light_led(u8 x, u8 y, CHSV color)
             // unlikely scenario.
             if (!new_lit_leds)
             {
-                printf("Failed to grow tree lit_leds array.");
+                printf("Failed to grow tree lit_leds array.\n");
                 // clear the LED color, since its not being tracked.
                 light_bus_led(&tree.busses[x / bus_width], bus_relative_x, y, tree.background_color);
                 return;
@@ -185,12 +185,12 @@ void light_row(u8 y, CHSV color)
 {
     if (!initialized)
     {
-        printf("Cannot light LEDs for a row on an uninitialized tree. Call 'create_tree()' first.");
+        printf("Cannot light LEDs for a row on an uninitialized tree. Call 'create_tree()' first.\n");
         return;
     }
     if (y >= tree_height)
     {
-        printf("Invalid y for light_row. y must be < %d", tree_height);
+        printf("Invalid y for light_row. y must be < %d\n", tree_height);
         return;
     }
 
@@ -205,12 +205,12 @@ void light_column(u8 x, CHSV color)
 
     if (!initialized)
     {
-        printf("Cannot light LEDs for a column on an uninitialized tree. Call 'create_tree()' first.");
+        printf("Cannot light LEDs for a column on an uninitialized tree. Call 'create_tree()' first.\n");
         return;
     }
     if (x >= tree_width)
     {
-        printf("Invalid x for light_column. x must be < %d", tree_width);
+        printf("Invalid x for light_column. x must be < %d\n", tree_width);
         return;
     }
 
@@ -224,7 +224,7 @@ void draw_rectangle_s(Rect rect)
 {
     if (!initialized)
     {
-        printf("Cannot draw rectangle on an uninitialized tree. Call 'create_tree()' first.");
+        printf("Cannot draw rectangle on an uninitialized tree. Call 'create_tree()' first.\n");
         return;
     }
 
@@ -252,7 +252,7 @@ void draw_circle_s(Circle circle)
 {
     if (!initialized)
     {
-        printf("Cannot draw circle on an uninitialized tree. Call 'create_tree()' first.");
+        printf("Cannot draw circle on an uninitialized tree. Call 'create_tree()' first.\n");
         return;
     }
 
@@ -312,7 +312,7 @@ void draw_line_s(Line line)
 {
     if (!initialized)
     {
-        printf("Cannot draw line on an uninitialized tree. Call 'create_tree()' first.");
+        printf("Cannot draw line on an uninitialized tree. Call 'create_tree()' first.\n");
         return;
     }
     i32 horizontal_distance = abs(line.x2 - line.x1);
@@ -356,7 +356,7 @@ void tree_light(CHSV color)
 {
     if(!initialized)
     {
-        printf("Cannot give busses to an uninitialized tree. Call 'create_tree()' first.");
+        printf("Cannot give busses to an uninitialized tree. Call 'create_tree()' first.\n");
         return;
     }
 
@@ -370,7 +370,7 @@ void tree_clear()
 {
     if (!initialized)
     {
-        printf("Cannot clear uninitialized tree. Call 'create_tree()' first.");
+        printf("Cannot clear uninitialized tree. Call 'create_tree()' first.\n");
         return;
     }
 
@@ -389,7 +389,7 @@ void tree_show()
 {
     if (!initialized)
     {
-        printf("Cannot show uninitialized tree. Call 'create_tree()' first.");
+        printf("Cannot show uninitialized tree. Call 'create_tree()' first.\n");
         return;
     }
 
@@ -400,12 +400,12 @@ Bus* get_bus(u8 bus_num)
 {
     if (!initialized)
     {
-        printf("Cannot give busses to an uninitialized tree. Call 'create_tree()' first.");
+        printf("Cannot give busses to an uninitialized tree. Call 'create_tree()' first.\n");
         return NULL;
     }
     if (bus_num >= num_busses)
     {
-        printf("Cannot get invalid bus %d; must be < %d", bus_num, num_busses);
+        printf("Cannot get invalid bus %d; must be < %d\n", bus_num, num_busses);
         return NULL;
     }
     return &tree.busses[bus_num];
