@@ -20,7 +20,7 @@ Snowfall snowfall_create(u8 numFlakes, u8 speed,CHSV color)
     snowfall.snowflakes = (Snow*)malloc(numFlakes * sizeof(Snow));
     for (u8 i = 0; i < numFlakes; i++)
     {
-        snowfall.snowflakes[i] = snow_create(random(0, tree_width), random(tree_height, tree_height+50), speed, color);
+        snowfall.snowflakes[i] = snow_create(random(0, tree_width), random(tree_height, tree_height+100), speed, color);
     }
     return snowfall;
 }
@@ -32,7 +32,7 @@ void snowfall_destroy(Snowfall* snowfall)
     snowfall->array_size = 0;
 }
 
-void snowfall_update(Snowfall* snowfall, u64 time)
+void snowfall_update(Snowfall* snowfall, u64 ti)
 {
     for (u8 i = 0; i < snowfall->array_size; i++)
     {
@@ -46,7 +46,7 @@ void snowfall_update(Snowfall* snowfall, u64 time)
         else
         {
             snowflake->y -= snowflake->speed;
-            f32 test_x = cos(time * 0.1) + (i16)snowflake->x;
+            f32 test_x = 2 * cos(ti * 0.5 + random(-1, 1)) + (i16)snowflake->x;
             if (test_x < 0)
             {
                 test_x = 0;

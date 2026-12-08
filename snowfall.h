@@ -21,7 +21,7 @@ Snowfall snowfall_create(u8 numFlakes, u8 speed, CHSV color);
 
 void snowfall_destroy(Snowfall* snowfall);
 
-void snowfall_update(Snowfall* snowfall, u64 time);
+void snowfall_update(Snowfall* snowfall, u64 ti);
 
 
 

@@ -15,9 +15,9 @@ static u8 tim = 0;
 static CHSV color_lerped = CHSV(0, 255, 255);
 static Spiral s1 = (Spiral){0};
 static Spiral s2 = (Spiral){0};
-static CHSV colors[] = {CHSV(0, 0, 150), CHSV(85, 255, 150), CHSV(0, 0, 150)};
 static CHSV winter_colors[] = {CHSV(160, 255, 255),CHSV(128, 160, 255), CHSV(0, 0, 255), CHSV(192, 180, 255)  
 };
+static CHSV colors[] = {CHSV(0, 0, 150), CHSV(120, 255, 150), CHSV(0, 0, 150)};
 static Snowfall snowfall = (Snowfall){0};
 static Candy_Cane cane = (Candy_Cane){0};
 
@@ -41,13 +41,13 @@ void loop()
     color_lerped = CHSV((u8)(lerp(0.0f, 255.0f, tim)), 255, 255);
     tree_clear();
 
-    if (fn_ticks < 250)
+    if (fn_ticks < 150)
     {
         tree_light(color_lerped);
         fn_ticks++;
         tree_show();
     }
-    else if (fn_ticks < 750)
+    else if (fn_ticks < 1000)
     {
         // s1.color = color_lerped;
         // s2.color = color_lerped;
@@ -60,30 +60,27 @@ void loop()
     else if (fn_ticks < 1250)
     {
         tree_light(CHSV(128, 160, 140));
-        if (fn_ticks == 5000)
-        {
-            snowfall_destroy(&snowfall);
-            snowfall = snowfall_create(120, 1, CHSV(0, 0, 255));
-        }
-        snowfall_update(&snowfall, time);
+        snowfall_update(&snowfall, tim);
         fn_ticks++;
         tree_show();
         delayMicroseconds(1);
     }
-    else if (fn_ticks < 2500)
+    else if (fn_ticks < 1750)
     {
-        if (fn_ticks == 2500)
-        {
-            snowfall_destroy(&snowfall);
-            snowfall = snowfall_create(30, 1, CHSV(190, 160, 255));
-        }
-        snowfall_update(&snowfall, time);
+        snowfall_update(&snowfall, tim);
         draw_snowman();
-        fn_ticks += 15;
+        fn_ticks++;
         tree_show();
         delayMicroseconds(15);
     }
-    fn_ticks %= 2500;
+    else if (fn_ticks < 2250)
+    {
+        horizontal_stripes_bounce(3, colors, 3);
+        fn_ticks++;
+        tree_show();
+        delayMicroseconds(3);
+    }
+    fn_ticks %= 2250;
 
     /*
       else if (fn_ticks < 105 * 1000 * 1000)
