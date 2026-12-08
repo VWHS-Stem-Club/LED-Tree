@@ -1,9 +1,12 @@
+#include <stdlib.h>
 #include "candy_cane.h"
 #include "config.h"
 
-Candy_Cane create_candy_cane()
+Candy_Cane create_candy_cane(u8 candy_cane_thickness)
 {
     Candy_Cane cane = (Candy_Cane){0};
+    cane.spirals = malloc(sizeof(Spiral) * candy_cane_thickness);
+    cane.candy_cane_thickness = candy_cane_thickness;
     for(u8 x = 0; x < 12; x++){
         CHSV color;
         if(x % 2==0){
@@ -13,7 +16,7 @@ Candy_Cane create_candy_cane()
             color = CHSV(0, 0, 255);
         }
 
-        cane.spirals[x] = create_spiral(0, x, tree_width, 1, color);
+        cane->spirals[x] = create_spiral(0, x, tree_width, 1, color);
     }
 
     return cane;
@@ -21,7 +24,7 @@ Candy_Cane create_candy_cane()
 
 void candy_cane(Candy_Cane* cane)
 {
-    for(u8 i = 0; i < 12; i++)
+    for(u8 i = 0; i < cane->candy_cane_thickness; i++)
     {
         spiral_up(&cane->spirals[i]);
     }

@@ -5,8 +5,9 @@
 
 typedef struct
 {
-    Spiral spirals[12];
+    Spiral spirals*;
+    u8 candy_cane_thickness;
 } Candy_Cane;
 
-Candy_Cane create_candy_cane();
+Candy_Cane create_candy_cane(u8 candy_cane_thickness);
 void candy_cane(Candy_Cane* cane);
