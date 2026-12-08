@@ -1,6 +1,7 @@
 #pragma once
 #include "ints.h"
 #include <FastLED.h>
+#include "spiral.h"
 
 typedef struct
 {
