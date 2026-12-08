@@ -26,13 +26,14 @@ void setup() {
 
     s1 = create_spiral(0, 0, 25, 1, color_lerped);
     s2 = create_spiral(0, 5, 25, -1, color_lerped);
+
     // White
     snowfall = snowfall_create(30, 1, CHSV(0, 0, 255));
 }
 
 void loop() {
     time += 1;
-    color_lerped = CHSV((u8)(lerp(0.0f, 255.0f, t)), 255, 255);
+    color_lerped = CHSV((u8)(lerp(0.0f, 255.0f, time)), 255, 255);
 
     s1.color = color;
     s2.color = color;
