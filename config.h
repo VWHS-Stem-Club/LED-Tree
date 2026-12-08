@@ -1,3 +1,4 @@
+#define t_background_color (CHSV(90, 230, 120)
 #define LEDs_per_strip (150)
 
 #define strips_per_bus (3)

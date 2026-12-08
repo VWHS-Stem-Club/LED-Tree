@@ -22,7 +22,7 @@ void fill_up(Fill_By_Row* fill)
 
     // Advance to the next LED in the current row.
     fill->x++;
-    
+
     // If we've reached the end of the row, move to the next row.
     if(fill->x>=tree_width){
         fill->x = 0;
@@ -43,7 +43,7 @@ void fill_down(Fill_By_Row* fill)
 
     // Advance to the next LED in the current row.
     fill->x++;
-    
+
     // If we've reached the end of the row, move to the next row.
     if(fill->x>=tree_width){
         fill->x = 0;
@@ -56,4 +56,4 @@ void fill_down(Fill_By_Row* fill)
     }
     delayMicroseconds(250);
 }
-        
+

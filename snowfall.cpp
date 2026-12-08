@@ -3,8 +3,9 @@
 #include "snowfall.h"
 #include "FastLED.h"
 
-Snow snow_create(u8 x, u8 y, u8 speed, CHSV color){ 
- return(Snow){
+Snow snow_create(u8 x, u8 y, u8 speed, CHSV color)
+{
+    return(Snow){
         .x = x,
         .y = y,
         .speed = speed,
@@ -12,7 +13,8 @@ Snow snow_create(u8 x, u8 y, u8 speed, CHSV color){
     };
 }
 
-Snowfall snowfall_create(u8 numFlakes, u8 speed,CHSV color){
+Snowfall snowfall_create(u8 numFlakes, u8 speed,CHSV color)
+{
     Snowfall snowfall;
     snowfall.array_size = numFlakes;
     snowfall.snowflakes = (Snow*)malloc(numFlakes * sizeof(Snow));
@@ -23,13 +25,15 @@ Snowfall snowfall_create(u8 numFlakes, u8 speed,CHSV color){
     return snowfall;
 }
 
-void snowfall_destroy(Snowfall* snowfall){
+void snowfall_destroy(Snowfall* snowfall)
+{
     free(snowfall->snowflakes);
     snowfall->snowflakes = NULL;
     snowfall->array_size = 0;
 }
 
-void snowfall_update(Snowfall* snowfall){
+void snowfall_update(Snowfall* snowfall)
+{
     for (u8 i = 0; i < snowfall->array_size; i++)
     {
         Snow* snowflake = &snowfall->snowflakes[i];
@@ -44,12 +48,7 @@ void snowfall_update(Snowfall* snowfall){
             snowflake->y -= snowflake->speed;
             light_led(snowflake->x, snowflake->y, snowflake->color);
         }
-       
+
     }
 }
-
-
-
-
-
 
