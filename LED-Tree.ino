@@ -35,8 +35,8 @@ void loop() {
     time += 1;
     color_lerped = CHSV((u8)(lerp(0.0f, 255.0f, time)), 255, 255);
 
-    s1.color = color;
-    s2.color = color;
+    s1.color = color_lerped;
+    s2.color = color_lerped;
     tree_clear();
 
     // spiral_build(CHSV(90,255,255));
