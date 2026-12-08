@@ -32,7 +32,7 @@ void snowfall_destroy(Snowfall* snowfall)
     snowfall->array_size = 0;
 }
 
-void snowfall_update(Snowfall* snowfall)
+void snowfall_update(Snowfall* snowfall, u64 time)
 {
     for (u8 i = 0; i < snowfall->array_size; i++)
     {
@@ -41,12 +41,21 @@ void snowfall_update(Snowfall* snowfall)
         if (test_y < 0)
         {
             snowflake->x = random(0, tree_width);
-            snowflake->y = random(tree_height, tree_height + 50);            
+            snowflake->y = random(tree_height, tree_height + 50);
         }
         else
         {
             snowflake->y -= snowflake->speed;
-            light_led(snowflake->x, snowflake->y, snowflake->color);
+            f32 test_x = cos(time * 0.1) + (i16)snowflake->x;
+            if (test_x < 0)
+            {
+                test_x = 0;
+            }
+            if (test_x >= tree_width)
+            {
+                test_x = tree_width - 1;
+            }
+            light_led((u8)(test_x), snowflake->y, snowflake->color);
         }
 
     }
