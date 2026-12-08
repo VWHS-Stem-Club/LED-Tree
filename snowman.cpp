@@ -5,59 +5,57 @@
 #include "Arduino.h"
 
 void draw_snow(){
-    for(u8 i =0; i<22;i++){
-        light_row(i,HUE_BLUE);
+    for(u8 i =0; i<24;i++){
+        light_row(i,CHSV(90,255,180));
     }
 }
 void draw_body(){
     u8 center = tree_width/2;
-    draw_circle_s(center,31,8,0,2*PI,0,HUE_WHITE);
-    draw_circle_s(center,48,8,0,2*PI,0,HUE_WHITE);
-    draw_circle_s(center,65,8,0,2*PI,0,HUE_WHITE);
+    draw_circle(center,29,8,0,2*PI,0,CHSV(0,0,255));
+    draw_circle(center,46,8,0,2*PI,0,CHSV(0,0,255));
+    draw_circle(center,63,8,0,2*PI,0,CHSV(0,0,255));
 
-    light_led(center,31,HUE_BLACK);
-    light_led(center,30,HUE_BLACK);
+    light_led(center,29,CHSV(170,100,70));
+    light_led(center,28,CHSV(170,100,70));
 
-    light_led(center,48,HUE_BLACK);
-    light_led(center,47,HUE_BLACK);
+    light_led(center,46,CHSV(170,100,70));
+    light_led(center,45,CHSV(170,100,70));
 
-    light_led(center,57,HUE_BLACK);
-    light_led(center,58,HUE_BLACK);
 }
-void draw_face{
-    light_led(5,70,HUE_BLACK);
-    light_led(5,71,HUE_BLACK);
+void draw_face(){
+    light_led(5,68,CHSV(170,100,70));
+    light_led(5,69,CHSV(170,100,70));
 
-    light_led(6,70,HUE_BLACK);
-    light_led(6,71,HUE_BLACK);
+    light_led(6,68,CHSV(170,100,70));
+    light_led(6,69,CHSV(170,100,70));
 
-    light_led(10,70,HUE_BLACK);
-    light_led(10,71,HUE_BLACK);
+    light_led(10,68,CHSV(170,100,70));
+    light_led(10,69,CHSV(170,100,70));
 
-    light_led(11,70,HUE_BLACK);
-    light_led(11,71,HUE_BLACK);
+    light_led(11,68,CHSV(170,100,70));
+    light_led(11,69,CHSV(170,100,70));
 
-    light_led(8,68,HUE_ORANGE);
-    light_led(8,67,HUE_ORANGE);
-    light_led(8,66,HUE_ORANGE);
-    light_led(8,65,HUE_ORANGE);
-    light_led(8,64,HUE_ORANGE);
+    light_led(8,66,CHSV(17,255,255));
+    light_led(8,65,CHSV(17,255,255));
+    light_led(8,64,CHSV(17,255,255));
+    light_led(8,63,CHSV(17,255,255));
+    light_led(8,62,CHSV(17,255,255));
 
-    light_led(9,67,HUE_ORANGE);
-    light_led(9,66,HUE_ORANGE);
-    light_led(9,65,HUE_ORANGE);
+    light_led(9,65,CHSV(17,255,255));
+    light_led(9,64,CHSV(17,255,255));
+    light_led(9,63,CHSV(17,255,255));
 
-    light_led(10,66,HUE_ORANGE);
+    light_led(10,64,CHSV(17,255,255));
 
-    light_led(4,63,HUE_BLACK);
-    light_led(5,62,HUE_BLACK);
-    light_led(6,61,HUE_BLACK);
-    light_led(7,60,HUE_BLACK);
-    light_led(8,60,HUE_BLACK);
-    light_led(9,60,HUE_BLACK);
-    light_led(10,61,HUE_BLACK);
-    light_led(11,62,HUE_BLACK);
-    light_led(12,63,HUE_BLACK);
+    light_led(4,61,CHSV(170,100,70));
+    light_led(5,60,CHSV(170,100,70));
+    light_led(6,59,CHSV(170,100,70));
+    light_led(7,58,CHSV(170,100,70));
+    light_led(8,58,CHSV(170,100,70));
+    light_led(9,58,CHSV(170,100,70));
+    light_led(10,59,CHSV(170,100,70));
+    light_led(11,60,CHSV(170,100,70));
+    light_led(12,61,CHSV(170,100,70));
 }
 void draw_snowman(){
     draw_snow();
