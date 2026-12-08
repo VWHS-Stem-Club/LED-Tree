@@ -30,7 +30,7 @@ void setup() {
     c = create_candy_cane();
     t = 0;
     snowfall = snowfall_create(30, 1, CHSV(0, 0, 255));
-    cane = create_candy_cane();
+    cane = create_candy_cane(30);
 }
 
 void loop() {
