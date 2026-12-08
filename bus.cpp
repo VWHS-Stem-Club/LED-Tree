@@ -18,7 +18,7 @@ Bus create_bus(u8 pin)
 {
     if (pin < starting_pin || pin >= starting_pin + num_busses)
     {
-        printf("Invalid LED pin: %d. Must be in range [%d, %d]", pin, starting_pin, starting_pin + num_busses);
+        printf("Invalid LED pin: %d. Must be in range [%d, %d]\n", pin, starting_pin, starting_pin + num_busses);
         return (Bus){0};
     }
 
@@ -29,7 +29,7 @@ Bus create_bus(u8 pin)
     };
     if (!b.leds)
     {
-        printf("LED allocation failed.");
+        printf("LED allocation failed.\n");
         return (Bus){0};
     }
     memset(b.leds, 0, sizeof(CRGB) * LEDs_per_bus);
@@ -63,7 +63,7 @@ void destroy_bus(Bus* b)
 {
     if (!is_bus(b))
     {
-        printf("Cannot destroy empty bus, ignoring call to destroy_bus");
+        printf("Cannot destroy empty bus, ignoring call to destroy_bus\n");
         return;
     }
     free(b->leds);
@@ -88,17 +88,17 @@ b8 light_bus_led(Bus* b, u16 x, u16 y, CRGB color)
 {
     if (!is_bus(b))
     {
-        printf("Cannot light LED on empty bus.");
+        printf("Cannot light LED on empty bus.\n");
         return false;
     }
     if (x >= bus_width)
     {
-        printf("Invalid bus x coordinate (%d) must be < %d", x, bus_width);
+        printf("Invalid bus x coordinate (%d) must be < %d\n", x, bus_width);
         return false;
     }
     if (y >= tree_height)
     {
-        printf("Invalid bus y coordinate (%d) must be < %d", y, tree_height);
+        printf("Invalid bus y coordinate (%d) must be < %d\n", y, tree_height);
         return false;
     }
 
@@ -115,7 +115,7 @@ void light_bus(Bus* b, CRGB color)
 {
     if (!is_bus(b))
     {
-        printf("Cannot light LED on empty bus.");
+        printf("Cannot light LED on empty bus.\n");
         return;
     }
 
