@@ -26,6 +26,7 @@ void draw_body(){
     light_led(center-1,42,CHSV(160,255,150));
 
 }
+
 void draw_face(){
     light_led(5,61,CHSV(160,255,150));
     light_led(5,62,CHSV(160,255,150));

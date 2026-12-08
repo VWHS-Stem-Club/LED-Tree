@@ -1,6 +1,6 @@
 #pragma once
 #include "config.h"
-#include "tree.h"
+#include "ints.h"
 #include "Arduino.h"
 
 typedef struct
@@ -17,11 +17,11 @@ typedef struct
     Snow *snowflakes;
 } Snowfall;
 
-Snowfall snowfall_create(u8 numFlakes, u8 speed,CHSV color);
+Snowfall snowfall_create(u8 numFlakes, u8 speed, CHSV color);
 
 void snowfall_destroy(Snowfall* snowfall);
 
-void snowfall_update(Snowfall* snowfall);
+void snowfall_update(Snowfall* snowfall, u64 time);
 
 
 
