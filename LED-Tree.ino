@@ -10,7 +10,7 @@
 static u8 x = 0;
 static u8 y = 0;
 static u8 t = 0;
-static CHSV color = CHSV(0, 255, 255);
+static CHSV color = CHSV(0, 255, 180);
 static Spiral s1 = (Spiral){0};
 static Spiral s2 = (Spiral){0};
 static CHSV colors[] = {CHSV(0, 0, 150), CHSV(85, 255, 150), CHSV(0, 0, 150)};
