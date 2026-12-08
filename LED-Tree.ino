@@ -35,7 +35,7 @@ void setup() {
 
 void loop() {
     time += 1;
-    color_lerped = CHSV((u8)(lerp(0.0f, 255.0f, t)), 255, 255);
+    color_lerped = CHSV((u8)(lerp(0.0f, 255.0f, time)), 255, 255);
 
     s1.color = color;
     s2.color = color;
