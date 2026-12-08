@@ -106,6 +106,13 @@ void draw_circle_s(Circle circle);
 void draw_line_s(Line line);
 
 /**
+ * @brief flickers random lights on and off
+ * @param num_twinkles the number of lights to be randomly activated per frame
+ * @param color the color to randomly twinkle
+ */
+void tree_twinkle(u16 num_twinkles, CHSV color);
+
+/**
  *  @brief Fills the entire tree with the specified color.
  *  @param color The color to set the LED to.
  *  @status Working

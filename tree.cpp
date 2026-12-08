@@ -352,6 +352,12 @@ void draw_line_s(Line line)
     }
 }
 
+void tree_twinkle(u16 num_twinkles, CHSV color){
+    for(int i = 0; i < num_twinkles; i++){
+        light_led(random(0, tree_width), random(0, tree_height), color);
+    }
+}
+
 void tree_light(CHSV color)
 {
     if(!initialized)
