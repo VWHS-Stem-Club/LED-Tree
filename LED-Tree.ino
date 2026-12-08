@@ -7,6 +7,7 @@
 #include "horizontal_stripes.h"
 #include "snowfall.h"
 #include "vertical_stripes.h"
+#include "snowman.h"
 
 static u8 x = 0;
 static u8 y = 0;
@@ -41,9 +42,9 @@ void loop() {
     // spiral_build(CHSV(255,255,255));
     // spiral_down(&s1);
     // spiral_up(&s2);
-    //snowfall_update(&snowfall);
-    vertical_stripes_right(3, winter_colors, 4);
-    
+    snowfall_update(&snowfall);
+    //vertical_stripes_right(3, winter_colors, 4);
+    draw_snowman();
 
     tree_show();
     delayMicroseconds(1);
