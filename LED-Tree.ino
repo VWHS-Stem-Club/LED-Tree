@@ -26,7 +26,7 @@ void setup() {
     s2 = create_spiral(0, 5, 25, -1, color);
     t = 0;
     snowfall = snowfall_create(30, 1, CHSV(0, 0, 255));
-    cane = create_candy_cane();
+    cane = create_candy_cane(30);
 }
 
 void loop() {
