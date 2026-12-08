@@ -28,7 +28,7 @@ static void vertical_stripes_render(u8 stripe_width, CHSV* colors, u8 colors_len
     //tree_show();
 }
 
-void vertical_stripes_up(u8 stripe_width, CHSV* colors, u8 colors_length)
+void vertical_stripes_right(u8 stripe_width, CHSV* colors, u8 colors_length)
 {
     if(!initialize_setup)
     {
@@ -39,7 +39,7 @@ void vertical_stripes_up(u8 stripe_width, CHSV* colors, u8 colors_length)
     vertical_stripes_render(stripe_width, colors, colors_length);
 }
 
-void vertical_stripes_down(u8 stripe_width, CHSV* colors, u8 colors_length)
+void vertical_stripes_left(u8 stripe_width, CHSV* colors, u8 colors_length)
 {
     if(!initialize_setup)
     {
