@@ -25,7 +25,6 @@ static void horizontal_stripes_render(u8 stripe_width, CHSV* colors, u8 colors_l
         u8 current_color = stripe / stripe_width;
         light_row(y, colors[current_color % colors_length]);
     }
-    //tree_show();
 }
 
 void horizontal_stripes_up(u8 stripe_width, CHSV* colors, u8 colors_length)

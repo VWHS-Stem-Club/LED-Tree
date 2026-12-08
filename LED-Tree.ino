@@ -9,10 +9,8 @@
 #include "vertical_stripes.h"
 #include "snowman.h"
 
-static u8 x = 0;
-static u8 y = 0;
-static u8 t = 0;
-static CHSV color = CHSV(0, 255, 180);
+static u8 time = 0;
+static CHSV color_lerped = CHSV(0, 255, 255);
 static Spiral s1 = (Spiral){0};
 static Spiral s2 = (Spiral){0};
 static CHSV colors[] = {CHSV(0, 0, 150), CHSV(85, 255, 150), CHSV(0, 0, 150)};
@@ -22,17 +20,20 @@ static Snowfall snowfall = (Snowfall){0};
 
 void setup() {
     create_tree();
-    set_background_color(CHSV(90, 230, 120));
-    tree_light(CHSV(150, 255, 150));
-    s1 = create_spiral(0, 0, 25, 1, color);
-    s2 = create_spiral(0, 5, 25, -1, color);
-    t = 0;
+
+    set_background_color(t_background_color);
+    tree_light(t_background_color);
+
+    s1 = create_spiral(0, 0, 25, 1, color_lerped);
+    s2 = create_spiral(0, 5, 25, -1, color_lerped);
+    // White
     snowfall = snowfall_create(30, 1, CHSV(0, 0, 255));
 }
 
 void loop() {
-    t += 1;
-    color = CHSV((u8)(lerp(0.0f, 255.0f, t)), 255, 255);
+    time += 1;
+    color_lerped = CHSV((u8)(lerp(0.0f, 255.0f, t)), 255, 255);
+
     s1.color = color;
     s2.color = color;
     tree_clear();
