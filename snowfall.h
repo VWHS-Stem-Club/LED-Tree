@@ -1,7 +1,6 @@
 #pragma once
 #include "config.h"
 #include "tree.h"
-#include "snowfall.h"
 #include "Arduino.h"
 
 typedef struct
