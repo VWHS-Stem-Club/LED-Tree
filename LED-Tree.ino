@@ -42,9 +42,9 @@ void loop() {
     // spiral_down(&s1);
     // spiral_up(&s2);
     //snowfall_update(&snowfall);
-    vertircal_stripes_right(3, winter_colors, 4);
+    vertical_stripes_right(3, winter_colors, 4);
     
 
     tree_show();
-    delay(1);
+    delayMicroseconds(1);
 }

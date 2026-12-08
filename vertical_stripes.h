@@ -27,7 +27,7 @@ static void vertical_stripes_render(u8 stripe_width, CHSV* colors, u8 colors_len
  *  @param colors_length The number of colors in the colors array
  *  @status Untested
  */
-void vertical_stripes_up(u8 stripe_width, CHSV* colors, u8 colors_length);
+void vertical_stripes_right(u8 stripe_width, CHSV* colors, u8 colors_length);
 
 /**
  *  @brief Moves vertical stripes down the tree
@@ -36,7 +36,7 @@ void vertical_stripes_up(u8 stripe_width, CHSV* colors, u8 colors_length);
  *  @param colors_length The number of colors in the colors array
  *  @status Untested
  */
-void vertical_stripes_down(u8 stripe_width, CHSV* colors, u8 colors_length);
+void vertical_stripes_left(u8 stripe_width, CHSV* colors, u8 colors_length);
 
 /**
  *  @brief Moves vertical stripes back and forth on the tree
