@@ -1,3 +1,5 @@
+#include "config.h"
+
 Candy_Cane create_candy_cane()
 {
     Candy_Cane cane = (Candy_Cane){0};
@@ -11,7 +13,7 @@ Candy_Cane create_candy_cane()
         }
 
 
-        cane.spirals[i] = create_spiral(x, 0, 15, 1, color);
+        cane.spirals[i] = create_spiral(0, x, tree_width, 1, color);
     }
 
     return cane;
