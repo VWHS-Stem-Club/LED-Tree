@@ -1,3 +1,4 @@
+#include "candy_cane.h"
 #include "config.h"
 
 Candy_Cane create_candy_cane()
@@ -12,8 +13,7 @@ Candy_Cane create_candy_cane()
             color = CHSV(0, 0, 255);
         }
 
-
-        cane.spirals[i] = create_spiral(0, x, tree_width, 1, color);
+        cane.spirals[x] = create_spiral(0, x, tree_width, 1, color);
     }
 
     return cane;
@@ -21,8 +21,8 @@ Candy_Cane create_candy_cane()
 
 void candy_cane(Candy_Cane* cane)
 {
-    for(u8 i = 0; i < 12; i++){
-        Spiral spiral = cane->spirals[i];
-        spiral_up(&spiral);
+    for(u8 i = 0; i < 12; i++)
+    {
+        spiral_up(&cane->spirals[i]);
     }
 }

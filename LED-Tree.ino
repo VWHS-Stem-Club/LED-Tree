@@ -20,7 +20,7 @@ static CHSV colors[] = {CHSV(0, 0, 150), CHSV(85, 255, 150), CHSV(0, 0, 150)};
 static CHSV winter_colors[] = {CHSV(160, 255, 255),CHSV(128, 160, 255), CHSV(0, 0, 255), CHSV(192, 180, 255)  
 };
 static Snowfall snowfall = (Snowfall){0};
-static Candy_Cane c = (Candy_Cane){0};
+static Candy_Cane cane = (Candy_Cane){0};
 
 void setup() {
     create_tree();
@@ -31,6 +31,7 @@ void setup() {
     c = create_candy_cane();
     t = 0;
     snowfall = snowfall_create(30, 1, CHSV(0, 0, 255));
+    cane = create_candy_cane();
 }
 
 void loop() {
@@ -49,6 +50,8 @@ void loop() {
     snowfall_update(&snowfall);
     //vertical_stripes_right(3, winter_colors, 4);
     draw_snowman();
+    // snowfall_update(&snowfall);
+    candy_cane(&cane);
 
     tree_show();
     delayMicroseconds(1);
