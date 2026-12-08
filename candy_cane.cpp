@@ -7,7 +7,7 @@ Candy_Cane create_candy_cane(u8 candy_cane_thickness)
     Candy_Cane cane = (Candy_Cane){0};
     cane.spirals = malloc(sizeof(Spiral) * candy_cane_thickness);
     cane.candy_cane_thickness = candy_cane_thickness;
-    for(u8 x = 0; x < 12; x++){
+    for(u8 x = 0; x < candy_cane_thickness; x++){
         CHSV color;
         if(x % 2==0){
             color = CHSV(0, 255, 255);
@@ -20,6 +20,12 @@ Candy_Cane create_candy_cane(u8 candy_cane_thickness)
     }
 
     return cane;
+}
+
+void destroy_candy_cane(Candy_Cane* cane){
+    cane->candy_cane_thickness = 0;
+    free(cane->spirals);
+    free(cane);
 }
 
 void candy_cane(Candy_Cane* cane)
