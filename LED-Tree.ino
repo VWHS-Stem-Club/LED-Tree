@@ -15,11 +15,11 @@ static u8 tim = 0;
 static CHSV color_lerped = CHSV(0, 255, 255);
 static Spiral s1 = (Spiral){0};
 static Spiral s2 = (Spiral){0};
-static CHSV winter_colors[] = {CHSV(160, 255, 255),CHSV(128, 160, 255), CHSV(0, 0, 255), CHSV(192, 180, 255)  
-};
+static CHSV winter_colors[] = {CHSV(160, 255, 255),CHSV(128, 160, 255), CHSV(0, 0, 255), CHSV(192, 180, 255)  };
 static CHSV colors[] = {CHSV(0, 0, 150), CHSV(120, 255, 150), CHSV(0, 0, 150)};
 static Snowfall snowfall = (Snowfall){0};
 static Candy_Cane cane = (Candy_Cane){0};
+static Fill_By_Row row_filler = (Fill_By_Row){0};
 
 void setup()
 {
@@ -33,6 +33,7 @@ void setup()
     // White
     snowfall = snowfall_create(30, 1, CHSV(0, 0, 255));
     cane = create_candy_cane(30);
+    row_filler = create_fill_by_row(0, 0, 1, CHSV(220, 255, 255));
 }
 
 void loop()
@@ -71,7 +72,7 @@ void loop()
         draw_snowman();
         fn_ticks++;
         tree_show();
-        delayMicroseconds(15);
+        delayMicroseconds(20);
     }
     else if (fn_ticks < 2250)
     {
@@ -80,7 +81,29 @@ void loop()
         tree_show();
         delayMicroseconds(3);
     }
-    fn_ticks %= 2250;
+    else if (fn_ticks < 3000)
+    {
+      candy_cane(&cane);
+      fn_ticks++;
+      tree_show();
+      delayMicroseconds(25);
+    }
+    else if (fn_ticks < 3500)
+    {
+      horizontal_stripes_bounce(5, colors, 3);
+      fn_ticks++;
+      tree_show();
+      delayMicroseconds(3);
+    }
+    else if (fn_ticks < 4000)
+    {
+        snowfall_update(&snowfall, tim);
+        fill_up(&row_filler);
+        fn_ticks++;
+        tree_show();
+        delayMicroseconds(1);
+    }
+    fn_ticks %= 4000;
 
     /*
       else if (fn_ticks < 105 * 1000 * 1000)
