@@ -9,6 +9,7 @@
 #include "vertical_stripes.h"
 #include "snowman.h"
 #include "candy_cane.h"
+#include "fill_by_row.h"
 
 static u64 fn_ticks = 0;
 static u8 tim = 0;
@@ -33,23 +34,24 @@ void setup()
     // White
     snowfall = snowfall_create(30, 1, CHSV(0, 0, 255));
     cane = create_candy_cane(30);
-    row_filler = create_fill_by_row(0, 0, 1, CHSV(220, 255, 255));
+    row_filler = create_fill_by_row(0, 0, 1, CHSV(0, 255, 255));
 }
 
 void loop()
 {
     tim += 1;
     color_lerped = CHSV((u8)(lerp(0.0f, 255.0f, tim)), 255, 255);
-    tree_clear();
 
     if (fn_ticks < 150)
     {
+        tree_clear();
         tree_light(color_lerped);
         fn_ticks++;
         tree_show();
     }
     else if (fn_ticks < 1000)
     {
+        tree_clear();
         // s1.color = color_lerped;
         // s2.color = color_lerped;
         spiral_down(&s1);
@@ -60,6 +62,7 @@ void loop()
     }
     else if (fn_ticks < 1250)
     {
+        tree_clear();
         tree_light(CHSV(128, 160, 140));
         snowfall_update(&snowfall, tim);
         fn_ticks++;
@@ -68,6 +71,7 @@ void loop()
     }
     else if (fn_ticks < 1750)
     {
+        tree_clear();
         snowfall_update(&snowfall, tim);
         draw_snowman();
         fn_ticks++;
@@ -76,6 +80,7 @@ void loop()
     }
     else if (fn_ticks < 2250)
     {
+        tree_clear();
         horizontal_stripes_bounce(3, colors, 3);
         fn_ticks++;
         tree_show();
@@ -83,27 +88,32 @@ void loop()
     }
     else if (fn_ticks < 3000)
     {
-      candy_cane(&cane);
-      fn_ticks++;
-      tree_show();
-      delayMicroseconds(25);
+        tree_clear();
+        candy_cane(&cane);
+        fn_ticks++;
+        tree_show();
+        delayMicroseconds(25);
     }
-    else if (fn_ticks < 3500)
+    else if (fn_ticks < 3100)
     {
-      horizontal_stripes_bounce(5, colors, 3);
-      fn_ticks++;
-      tree_show();
-      delayMicroseconds(3);
+        tree_clear();
+        vertical_stripes_bounce(3, winter_colors, 3);
+        fn_ticks++;
+        tree_show();
+        delayMicroseconds(2);
     }
-    else if (fn_ticks < 4000)
+    else if (fn_ticks < 4500)
     {
-        snowfall_update(&snowfall, tim);
+        if (fn_ticks == 3100) {
+          tree_clear();
+          tree_show();
+        }
         fill_up(&row_filler);
         fn_ticks++;
         tree_show();
         delayMicroseconds(1);
     }
-    fn_ticks %= 4000;
+    fn_ticks %= 4500;
 
     /*
       else if (fn_ticks < 105 * 1000 * 1000)

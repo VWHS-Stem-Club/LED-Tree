@@ -33,7 +33,6 @@ void fill_up(Fill_By_Row* fill)
             fill->y=0;
         }
     }
-    delayMicroseconds(250);
 }
 
 void fill_down(Fill_By_Row* fill)
@@ -54,6 +53,5 @@ void fill_down(Fill_By_Row* fill)
             fill->y=tree_height;
         }
     }
-    delayMicroseconds(250);
 }
 
