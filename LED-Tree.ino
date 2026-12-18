@@ -33,7 +33,7 @@ void setup()
 
     // White
     snowfall = snowfall_create(30, 1, CHSV(0, 0, 255));
-    cane = create_candy_cane(30);
+    cane = create_candy_cane(50);
     row_filler = create_fill_by_row(0, 0, 1, CHSV(0, 255, 255));
 }
 
@@ -105,8 +105,10 @@ void loop()
     else if (fn_ticks < 4500)
     {
         if (fn_ticks == 3100) {
-          tree_clear();
-          tree_show();
+            row_filler->x = 0;
+            row_filler->y = 0;
+            tree_clear();
+            tree_show();
         }
         fill_up(&row_filler);
         fn_ticks++;
